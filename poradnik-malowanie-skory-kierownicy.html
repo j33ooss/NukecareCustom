@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Jak malować / renowować skórę na kierownicy – Poradnik NukeCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Poradnik NukeCare: Kompletny proces malowania skóry na kierownicy – przygotowanie, barwnik, zabezpieczenie i najczęstsze błędy. Instrukcja krok po kroku dla początkujących i zaawansowanych.">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .nc-guide-page { padding: 4rem 0 4.5rem; }
+        .nc-guide-breadcrumbs { font-size: 0.8rem; color: var(--nc-text-muted); margin-bottom: 0.8rem; }
+        .nc-guide-breadcrumbs a { color: var(--nc-green); text-decoration: none; }
+        .nc-guide-breadcrumbs a:hover { text-decoration: underline; }
+        .nc-guide-header { margin-bottom: 2rem; }
+        .nc-guide-category-label {
+            font-family: "Orbitron"; font-size: .78rem; letter-spacing: .18em;
+            text-transform: uppercase; color: var(--nc-green); margin-bottom: .4rem;
+        }
+        .nc-guide-title-main { font-family:"Orbitron"; font-size:1.6rem; margin:0 0 .6rem;}
+        .nc-guide-meta-row { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; font-size:.8rem; color:var(--nc-text-muted);}
+        .nc-guide-meta-pill::before { content:"◎"; margin-right:.3rem; font-size:.6rem; color:var(--nc-pink); }
+
+        .nc-guide-layout {
+            display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr);
+            gap:2.2rem; align-items:flex-start;
+        }
+
+        /* GALERIA */
+        .nc-guide-gallery { background:rgba(5,5,12,.96); border-radius:18px; padding:1.2rem;
+            border:1px solid rgba(255,255,255,.12); box-shadow:0 0 35px rgba(0,0,0,.8); margin-bottom:1.6rem;}
+        .nc-guide-gallery-main { position:relative; border-radius:14px; overflow:hidden; aspect-ratio:16/9; margin-bottom:.8rem;}
+        .nc-guide-gallery-main img { width:100%; height:100%; object-fit:cover; }
+        .nc-guide-gallery-thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; }
+        .nc-guide-thumb-small {
+            border-radius:10px; overflow:hidden; aspect-ratio:4/3; cursor:pointer;
+            border:1px solid transparent; transition:.2s ease-out;
+        }
+        .nc-guide-thumb-small img { width:100%; height:100%; object-fit:cover; }
+        .nc-guide-thumb-small.is-active {
+            border-color:var(--nc-pink); box-shadow:var(--nc-shadow-neon-pink); transform:translateY(-1px);
+        }
+
+        /* TREŚĆ */
+        .nc-guide-content { font-size:.94rem; line-height:1.6; color:var(--nc-text); }
+        .nc-guide-content p { margin:0 0 .9rem; }
+        .nc-guide-content h2 { font-family:"Orbitron"; font-size:1.1rem; margin:1.4rem 0 .6rem;}
+        .nc-guide-content h3 { margin:1rem 0 .4rem; font-size:.98rem;}
+        .nc-guide-tip-box {
+            padding:.9rem 1rem; border-radius:14px; margin:1.2rem 0;
+            background: radial-gradient(circle at top left, rgba(255,0,168,.12), rgba(5,5,12,.98));
+            border:1px solid rgba(255,0,168,.5);
+        }
+        .nc-guide-tip-title {
+            font-family:"Orbitron"; font-size:.82rem; letter-spacing:.16em;
+            margin-bottom:.2rem; color:var(--nc-pink); text-transform:uppercase;
+        }
+
+        /* ASIDE */
+        .nc-guide-aside { display:flex; flex-direction:column; gap:1.1rem;}
+        .nc-guide-info-card {
+            background:rgba(10,10,22,.96); border-radius:16px; border:1px solid rgba(255,255,255,.12);
+            padding:1rem; color:var(--nc-text-muted); font-size:.88rem;
+        }
+        .nc-guide-info-card h3 { font-family:"Orbitron"; font-size:.92rem; margin:0 0 .5rem;}
+        .nc-guide-info-list { padding-left:1rem; margin:0; }
+        .nc-guide-info-list li { margin-bottom:.2rem; }
+
+        .nc-guide-cta-card {
+            background: radial-gradient(circle at top, rgba(255,0,168,.22), rgba(5,5,12,.98));
+            border-radius:16px; padding:1.1rem; border:1px solid rgba(255,0,168,.5);
+        }
+
+        @media(max-width:960px) {
+            .nc-guide-layout { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="nc-page">
+<div class="nc-noise"></div>
+
+<div id="nc-navbar"></div>
+
+<main>
+<section class="nc-guide-page nc-section">
+<div class="nc-container">
+
+    <!-- NAWIGACJA POWROTNA -->
+    <div class="nc-guide-breadcrumbs reveal-on-scroll">
+        <a href="index.html">Strona główna</a> /
+        <a href="poradnik.html">Poradniki</a> /
+        <span>Renowacja i malowanie skóry kierownicy</span>
+    </div>
+
+    <!-- NAGŁÓWEK PORADNIKA -->
+    <header class="nc-guide-header reveal-on-scroll">
+        <div class="nc-guide-category-label">Wnętrze / skóra</div>
+        <h1 class="nc-guide-title-main">Jak malować i odnawiać skórę na kierownicy – poradnik NukeCare</h1>
+        <div class="nc-guide-meta-row">
+            <span class="nc-guide-meta-pill">czas czytania: ~8 min</span>
+            <span class="nc-guide-meta-pill">poziom: średniozaawansowany</span>
+            <span class="nc-guide-meta-pill">ostatnia aktualizacja: 2025</span>
+        </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="nc-guide-layout">
+
+        <!-- LEWA STRONA -->
+        <article class="nc-guide-main">
+
+            <!-- GALERIA -->
+            <div class="nc-guide-gallery reveal-on-scroll" id="nc-guide-gallery">
+                <div class="nc-guide-gallery-main">
+                    <img id="nc-guide-main-img" src="assets/img/poradnik-skora-1.jpg" alt="Malowanie skóry kierownicy – NukeCare">
+                </div>
+
+                <div class="nc-guide-gallery-thumbs">
+                    <div class="nc-guide-thumb-small is-active" data-src="assets/img/poradnik-skora-1.jpg">
+                        <img src="assets/img/poradnik-skora-1.jpg" alt="Renowacja kierownicy – etap 1">
+                    </div>
+                    <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-skora-2.jpg">
+                        <img src="assets/img/poradnik-skora-2.jpg" alt="Szlifowanie skóry przed malowaniem">
+                    </div>
+                    <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-skora-3.jpg">
+                        <img src="assets/img/poradnik-skora-3.jpg" alt="Nakładanie barwnika na skórę">
+                    </div>
+                    <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-skora-4.jpg">
+                        <img src="assets/img/poradnik-skora-4.jpg" alt="Wykończenie i zabezpieczenie skóry">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TREŚĆ PORADNIKA -->
+            <div class="nc-guide-content reveal-on-scroll">
+
+                <p>
+                    Skórzana kierownica z czasem traci kolor, robi się śliska, przetarta lub popękana.
+                    Na szczęście renowacja i malowanie skóry to proces, który – jeśli wykonasz go poprawnie –
+                    daje efekt prawie jak z fabryki. W NukeCare robimy to regularnie, więc masz tu kompletną
+                    instrukcję krok po kroku.
+                </p>
+
+                <h2>1. Na czym polega malowanie skóry?</h2>
+                <p>
+                    Wbrew pozorom „malowanie” to nie nakładanie zwykłej farby.
+                    Profesjonalne barwniki do skóry:
+                </p>
+                <ul>
+                    <li>wchłaniają się w powierzchnię skóry,</li>
+                    <li>wygładzają przetarcia,</li>
+                    <li>odświeżają kolor,</li>
+                    <li>tworzą nową warstwę zabezpieczającą.</li>
+                </ul>
+
+                <h2>2. Co będzie Ci potrzebne?</h2>
+                <ul>
+                    <li>barwnik do skóry (najlepiej wodny)</li>
+                    <li>cleaner / odtłuszczacz do skóry</li>
+                    <li>drobny papier ścierny (800–2000)</li>
+                    <li>ściereczki z mikrofibry</li>
+                    <li>gąbeczka lub pad do aplikacji</li>
+                    <li>lakier / top coat do wykończenia</li>
+                </ul>
+
+                <h2>3. Przygotowanie kierownicy</h2>
+                <p>
+                    Największy błąd początkujących to malowanie skóry bez przygotowania powierzchni.
+                    Skóra musi być:
+                </p>
+                <ul>
+                    <li>odtłuszczona,</li>
+                    <li>zmatowiona,</li>
+                    <li>oczyszczona z potu i resztek starego lakieru.</li>
+                </ul>
+
+                <h3>3.1. Odtłuszczanie</h3>
+                <p>
+                    Użyj cleanera do skóry – przetrzyj kierownicę dokładnie, szczególnie miejsca,
+                    które są najbardziej dotykane (góra, boki).
+                </p>
+
+                <h3>3.2. Matowienie</h3>
+                <p>
+                    Delikatnie zmatów powierzchnię bardzo drobnym papierem ściernym (od 800 do 1500).
+                    Nie chodzi o „zdarcie” skóry – tylko o usunięcie śliskiej warstwy.
+                </p>
+
+                <div class="nc-guide-tip-box">
+                    <div class="nc-guide-tip-title">Tip NukeCare</div>
+                    <p>
+                        Po matowieniu przetrzyj kierownicę suchą mikrofibrą. Jeśli widzisz pył –
+                        usuwaj go aż powierzchnia będzie jednolicie matowa.
+                    </p>
+                </div>
+
+                <h2>4. Nakładanie barwnika</h2>
+
+                <h3>4.1. Jak dużo produktu?</h3>
+                <p>
+                    Barwnika nakłada się cienko – lepiej zrobić 3 cienkie warstwy niż 1 grubą.
+                </p>
+
+                <h3>4.2. Jak aplikować?</h3>
+                <ul>
+                    <li>najpierw gąbeczką – okrężnymi, małymi ruchami,</li>
+                    <li>przy krawędziach możesz użyć pędzelka,</li>
+                    <li>po każdej warstwie daj czas na wyschnięcie (5–15 min).</li>
+                </ul>
+
+                <h3>4.3. Wygładzanie</h3>
+                <p>
+                    Po wyschnięciu każdej warstwy delikatnie „musnij” powierzchnię papierem 1500–2000,
+                    aby wygładzić ewentualne grudki.
+                </p>
+
+                <h2>5. Lakier wykończeniowy (top coat)</h2>
+                <p>
+                    To on decyduje o:
+                </p>
+                <ul>
+                    <li>śliskości kierownicy,</li>
+                    <li>trwałości,</li>
+                    <li>odporności na pot i przetarcia.</li>
+                </ul>
+
+                <p>
+                    Najczęściej stosuje się:
+                </p>
+                <ul>
+                    <li><strong>mat</strong> – najbardziej naturalny,</li>
+                    <li><strong>satyna</strong> – lekki połysk fabryczny,</li>
+                    <li><strong>połysk</strong> – raczej rzadko do kierownic.</li>
+                </ul>
+
+                <h2>6. Utwardzanie</h2>
+                <p>
+                    Po zakończeniu malowania:
+                </p>
+                <ul>
+                    <li>nie używaj kierownicy przez 12–24h,</li>
+                    <li>pełna twardość po 48–72h.</li>
+                </ul>
+
+                <div class="nc-guide-tip-box">
+                    <div class="nc-guide-tip-title">Tip NukeCare</div>
+                    <p>
+                        Jeśli to auto klienta – zawsze oddaj kierownicę z instrukcją,
+                        żeby nie zajechać świeżego lakieru pierwszego dnia.
+                    </p>
+                </div>
+
+                <h2>7. Najczęstsze błędy</h2>
+                <ul>
+                    <li>malowanie na nieodtłuszczonej skórze,</li>
+                    <li>za gruba warstwa barwnika,</li>
+                    <li>brak matowienia,</li>
+                    <li>zbyt szybkie dociskanie kierownicy po malowaniu,</li>
+                    <li>używanie barwników „marketowych”.</li>
+                </ul>
+
+                <h2>Podsumowanie</h2>
+                <p>
+                    Dobrze wykonana renowacja skóry potrafi odmłodzić wnętrze auta o kilka lat.
+                    Jeśli zrobisz wszystko zgodnie z procedurą – efekt będzie trwały, matowy i
+                    przyjemny w dotyku jak fabryczna skóra.
+                </p>
+                <p>
+                    A jeśli wolisz, żeby zrobiło to NukeCare – wiadomo, wystarczy wiadomość na Instagram.
+                </p>
+            </div>
+        </article>
+
+        <!-- PRAWA STRONA -->
+        <aside class="nc-guide-aside">
+
+            <div class="nc-guide-info-card reveal-on-scroll">
+                <h3>Ten poradnik dotyczy</h3>
+                <ul class="nc-guide-info-list">
+                    <li>renowacji skóry na kierownicy,</li>
+                    <li>barwienia skóry wodnym barwnikiem,</li>
+                    <li>wykończenia lakierem mat / satyna.</li>
+                </ul>
+            </div>
+
+            <div class="nc-guide-info-card reveal-on-scroll">
+                <h3>Najczęstsze błędy</h3>
+                <ul class="nc-guide-info-list">
+                    <li>za grube warstwy barwnika,</li>
+                    <li>szlifowanie zbyt agresywne,</li>
+                    <li>pomijanie top coatu,</li>
+                    <li>używanie auta zbyt szybko.</li>
+                </ul>
+            </div>
+
+            <div class="nc-guide-cta-card reveal-on-scroll">
+                <p><strong>Chcesz, żebyśmy odnowili kierownicę w Twoim aucie?</strong></p>
+                <p>
+                    Odezwij się do nas:
+                    <a href="https://www.instagram.com/nukecare" target="_blank">@nukecare</a>.
+                </p>
+                <a href="kontakt.html" class="nc-btn nc-btn--primary" style="margin-top:0.4rem;">
+                    Umów renowację wnętrza
+                </a>
+            </div>
+        </aside>
+    </div>
+
+</div>
+</section>
+</main>
+
+<div id="nc-footer"></div>
+</div>
+
+<script src="assets/js/nav-footer.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    // mini-galeria
+    document.addEventListener("DOMContentLoaded", () => {
+        const mainImg = document.getElementById("nc-guide-main-img");
+        const thumbs = document.querySelectorAll(".nc-guide-thumb-small");
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener("click", () => {
+                const src = thumb.getAttribute("data-src");
+                if (!src) return;
+
+                mainImg.src = src;
+                thumbs.forEach(t => t.classList.remove("is-active"));
+                thumb.classList.add("is-active");
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

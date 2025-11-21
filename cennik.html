@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Cennik – NukeCare Detailing & Motor Performance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cennik usług NukeCare – detailing, powłoki ceramiczne, folie PPF, oklejanie, przyciemnianie szyb i tuning optyczny. Sprawdź pakiety i użyj smart kalkulatora ceny.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Style tylko dla strony cennika -->
+    <style>
+        .nc-pricing-wrapper {
+            padding: 4rem 0 4.5rem;
+        }
+
+        .nc-pricing-intro {
+            margin-bottom: 2.5rem;
+        }
+
+        .nc-pricing-tagline {
+            font-size: 0.9rem;
+            color: var(--nc-text-muted);
+            margin-top: 0.6rem;
+        }
+
+        /* Pakiety (Stage 1 / Stage 2 / Full Nuke) */
+        .nc-pricing-packages {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.2rem;
+        }
+
+        .nc-pricing-package-card {
+            background: rgba(10,10,22,0.96);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 1.5rem 1.4rem 1.7rem;
+            box-shadow: 0 0 35px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
+        }
+
+        .nc-pricing-package-card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: radial-gradient(circle at top, rgba(255,0,168,0.18), transparent 55%),
+                        radial-gradient(circle at bottom, rgba(57,255,20,0.18), transparent 60%);
+            opacity: 0;
+            mix-blend-mode: soft-light;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .nc-pricing-package-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,0.22);
+            box-shadow: var(--nc-shadow-neon-pink);
+        }
+
+        .nc-pricing-package-card:hover::before {
+            opacity: 1;
+        }
+
+        .nc-pricing-package-label {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--nc-green);
+            margin-bottom: 0.3rem;
+        }
+
+        .nc-pricing-package-name {
+            font-family: "Orbitron", system-ui;
+            font-size: 1.2rem;
+            margin: 0 0 0.4rem;
+        }
+
+        .nc-pricing-package-price {
+            font-size: 1rem;
+            color: var(--nc-pink);
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .nc-pricing-package-note {
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-pricing-package-list {
+            margin: 0 0 1rem;
+            padding-left: 1.2rem;
+            font-size: 0.86rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-pricing-package-list li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nc-pricing-package-cta {
+            font-size: 0.8rem;
+            color: var(--nc-green);
+            text-decoration: none;
+        }
+
+        /* Tabela zakresów cen */
+        .nc-pricing-table {
+            margin-top: 3rem;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(5,5,10,0.96);
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(0,0,0,0.8);
+        }
+
+        .nc-pricing-table-header {
+            padding: 1rem 1.4rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            font-family: "Orbitron", system-ui;
+            font-size: 0.8rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--nc-green);
+        }
+
+        .nc-pricing-table-body {
+            padding: 0.4rem 1.4rem 1.4rem;
+        }
+
+        .nc-pricing-row {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.6fr);
+            gap: 1rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        .nc-pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .nc-pricing-row-label {
+            font-weight: 500;
+        }
+
+        .nc-pricing-row-range {
+            color: var(--nc-pink);
+        }
+
+        .nc-pricing-row-note {
+            font-size: 0.82rem;
+            color: var(--nc-text-muted);
+        }
+
+        /* KALKULATOR */
+
+        .nc-pricing-calculator-section {
+            margin-top: 3.5rem;
+        }
+
+        .nc-pricing-calculator-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 2rem;
+            margin-top: 2.2rem;
+        }
+
+        .nc-pricing-calculator {
+            background: radial-gradient(circle at top left, rgba(255,0,168,0.18), rgba(10,10,22,0.98));
+            border-radius: 22px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 40px rgba(0,0,0,0.9);
+            padding: 1.6rem 1.5rem 1.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nc-pricing-calculator::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: conic-gradient(from 200deg, rgba(255,0,168,0.16), rgba(57,255,20,0.16), transparent);
+            opacity: 0.4;
+            mix-blend-mode: soft-light;
+            animation: ncSpinGlow 18s linear infinite;
+            z-index: 0;
+        }
+
+        .nc-pricing-calculator-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .nc-pricing-step-label {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--nc-text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .nc-pricing-size-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .nc-pricing-size-btn {
+            border-radius: 999px;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(5,5,10,0.9);
+            color: var(--nc-text-muted);
+            cursor: pointer;
+            transition: background 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.2s ease-out;
+        }
+
+        .nc-pricing-size-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .nc-pricing-size-btn.is-active {
+            color: #fff;
+            border-color: var(--nc-pink);
+            box-shadow: var(--nc-shadow-neon-pink);
+            background: radial-gradient(circle at top, rgba(255,0,168,0.4), rgba(5,5,10,0.96));
+        }
+
+        /* PRESETY (Stage 1/2/Full Nuke) */
+        .nc-pricing-presets {
+            margin-bottom: 1.4rem;
+        }
+
+        .nc-pricing-presets-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .nc-pricing-preset-btn {
+            border-radius: 999px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.78rem;
+            border: 1px dashed rgba(255,255,255,0.25);
+            background: rgba(5,5,15,0.9);
+            color: var(--nc-text-muted);
+            cursor: pointer;
+            transition: background 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+
+        .nc-pricing-preset-btn:hover {
+            transform: translateY(-1px);
+            border-style: solid;
+            border-color: var(--nc-green);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(57,255,20,0.4);
+        }
+
+        .nc-pricing-services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 320px;
+            overflow: auto;
+            padding-right: 0.4rem;
+        }
+
+        .nc-pricing-service-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr);
+            gap: 0.7rem;
+            align-items: center;
+            padding: 0.5rem 0.6rem;
+            border-radius: 12px;
+            background: rgba(5,5,12,0.9);
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.86rem;
+        }
+
+        .nc-pricing-service-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .nc-pricing-service-name {
+            font-weight: 500;
+        }
+
+        .nc-pricing-service-note {
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-pricing-service-price {
+            text-align: right;
+            font-family: "Orbitron", system-ui;
+            font-size: 0.82rem;
+            color: var(--nc-green);
+        }
+
+        .nc-pricing-service-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.35rem;
+        }
+
+        .nc-pricing-service-checkbox input[type="checkbox"] {
+            margin-top: 0.15rem;
+        }
+
+        .nc-pricing-summary-card {
+            background: rgba(5,5,12,0.96);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 1.6rem 1.5rem 1.8rem;
+            box-shadow: 0 0 35px rgba(0,0,0,0.9);
+        }
+
+        .nc-pricing-summary-card h3 {
+            font-family: "Orbitron", system-ui;
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-pricing-summary-line {
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .nc-pricing-summary-label {
+            color: var(--nc-text-muted);
+        }
+
+        .nc-pricing-summary-value {
+            font-weight: 500;
+        }
+
+        .nc-pricing-summary-total {
+            font-size: 1.1rem;
+            margin-top: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .nc-pricing-summary-total span {
+            color: var(--nc-pink);
+            font-family: "Orbitron", system-ui;
+        }
+
+        .nc-pricing-summary-note {
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .nc-pricing-summary-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .nc-pricing-summary-footer {
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+            margin-top: 0.4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .nc-pricing-packages {
+                grid-template-columns: 1fr 1fr;
+            }
+            .nc-pricing-calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nc-pricing-packages {
+                grid-template-columns: 1fr;
+            }
+            .nc-pricing-row {
+                grid-template-columns: 1.6fr 1fr;
+                grid-auto-rows: auto;
+                row-gap: 0.3rem;
+            }
+            .nc-pricing-row-note {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nc-pricing-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="nc-page">
+    <div class="nc-noise"></div>
+
+    <!-- NAVBAR -->
+    <div id="nc-navbar"></div>
+
+    <main>
+        <section class="nc-pricing-wrapper nc-section">
+            <div class="nc-container">
+                <!-- Wstęp -->
+                <div class="nc-pricing-intro nc-section-header reveal-on-scroll">
+                    <p class="nc-section-kicker">CENNIK &amp; KALKULATOR</p>
+                    <h2>Pakiety NukeCare + smart wycena</h2>
+                    <p class="nc-section-sub">
+                        Ceny zależą od typu auta, stanu lakieru oraz zakresu prac. Poniżej masz orientacyjne stawki,
+                        a niżej – prosty kalkulator, który pomoże Ci oszacować budżet przed oględzinami w studiu.
+                    </p>
+                    <p class="nc-pricing-tagline">
+                        Ostateczną wycenę zawsze potwierdzamy po obejrzeniu auta na żywo w Pożarzycach 14 (Jordanów Śląski).
+                    </p>
+                </div>
+
+                <!-- Pakiety -->
+                <div class="nc-pricing-packages">
+                    <article class="nc-pricing-package-card reveal-on-scroll">
+                        <p class="nc-pricing-package-label">Pakiet startowy</p>
+                        <h3 class="nc-pricing-package-name">Stage 1 – Odświeżenie</h3>
+                        <p class="nc-pricing-package-price">od ok. 600–900 zł</p>
+                        <p class="nc-pricing-package-note">
+                            Idealny, gdy auto jest w niezłym stanie, ale wymaga porządnego odświeżenia.
+                        </p>
+                        <ul class="nc-pricing-package-list">
+                            <li>Mycie detailingowe + dekontaminacja</li>
+                            <li>Detailing wnętrza (konfiguracja pod auto)</li>
+                            <li>Proste zabezpieczenie lakieru</li>
+                        </ul>
+                        <a href="kontakt.html" class="nc-pricing-package-cta">Zapytaj o Stage 1 →</a>
+                    </article>
+
+                    <article class="nc-pricing-package-card reveal-on-scroll">
+                        <p class="nc-pricing-package-label">Najczęściej wybierany</p>
+                        <h3 class="nc-pricing-package-name">Stage 2 – Korekta + ochrona</h3>
+                        <p class="nc-pricing-package-price">od ok. 1400–2300 zł</p>
+                        <p class="nc-pricing-package-note">
+                            Dla aut, które mają już rysy i zmatowienia. Lakier wraca do życia, a my zabezpieczamy go na dłużej.
+                        </p>
+                        <ul class="nc-pricing-package-list">
+                            <li>Korekta lakieru (1–2 etapy, zależnie od stanu)</li>
+                            <li>Powłoka ochronna / ceramiczna</li>
+                            <li>Detailing wnętrza w opcji</li>
+                        </ul>
+                        <a href="kontakt.html" class="nc-pricing-package-cta">Zapytaj o Stage 2 →</a>
+                    </article>
+
+                    <article class="nc-pricing-package-card reveal-on-scroll">
+                        <p class="nc-pricing-package-label">Pełna metamorfoza</p>
+                        <h3 class="nc-pricing-package-name">Full Nuke – Kompletny pakiet</h3>
+                        <p class="nc-pricing-package-price">od ok. 3500+ zł</p>
+                        <p class="nc-pricing-package-note">
+                            Dla tych, którzy chcą zrobić „all in”: lakier, ochrona, folie, stylizacja.
+                        </p>
+                        <ul class="nc-pricing-package-list">
+                            <li>Korekta lakieru + powłoka ceramiczna</li>
+                            <li>Możliwość dołożenia PPF (np. full front)</li>
+                            <li>Opcje: przyciemnianie szyb, oklejanie, detale stylistyczne</li>
+                        </ul>
+                        <a href="kontakt.html" class="nc-pricing-package-cta">Zapytaj o Full Nuke →</a>
+                    </article>
+                </div>
+
+                <!-- Tabela orientacyjnych cen -->
+                <div class="nc-pricing-table reveal-on-scroll">
+                    <div class="nc-pricing-table-header">
+                        Orientacyjne widełki cenowe (szczegóły dogadujemy po oględzinach)
+                    </div>
+                    <div class="nc-pricing-table-body">
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Detailing zewnętrzny</div>
+                            <div class="nc-pricing-row-range">od ok. 350–700 zł</div>
+                            <div class="nc-pricing-row-note">Mycie, dekontaminacja, zabezpieczenie – zależnie od wielkości auta i stopnia zabrudzenia.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Detailing wnętrza</div>
+                            <div class="nc-pricing-row-range">od ok. 350–800 zł</div>
+                            <div class="nc-pricing-row-note">Pranie, plastiki, skóry – od podstawowego odświeżenia po pełny pakiet „salon”.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Korekta lakieru</div>
+                            <div class="nc-pricing-row-range">od ok. 900–2200 zł</div>
+                            <div class="nc-pricing-row-note">W zależności od ilości etapów korekty i stanu lakieru.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Powłoka ceramiczna</div>
+                            <div class="nc-pricing-row-range">od ok. 1200–2600 zł</div>
+                            <div class="nc-pricing-row-note">Różne poziomy trwałości i typy powłok – ustalamy pod auto i budżet.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Folie PPF (ochrona lakieru)</div>
+                            <div class="nc-pricing-row-range">od ok. 1500–5000+ zł</div>
+                            <div class="nc-pricing-row-note">Od pojedynczych elementów po full front / pełne oklejenie.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Oklejanie / zmiana koloru</div>
+                            <div class="nc-pricing-row-range">od ok. 2500–7000+ zł</div>
+                            <div class="nc-pricing-row-note">Cena zależna od folii, koloru, ilości elementów i stanu wyjściowego.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Przyciemnianie szyb</div>
+                            <div class="nc-pricing-row-range">od ok. 350–900 zł</div>
+                            <div class="nc-pricing-row-note">W zależności od ilości szyb i typu auta. Folie z atestem.</div>
+                        </div>
+                        <div class="nc-pricing-row">
+                            <div class="nc-pricing-row-label">Tuning optyczny / detale</div>
+                            <div class="nc-pricing-row-range">wycena indywidualna</div>
+                            <div class="nc-pricing-row-note">Splittery, lotki, emblematy, akcenty – ustalamy projekt 1:1.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kalkulator -->
+                <section class="nc-pricing-calculator-section">
+                    <header class="nc-section-header reveal-on-scroll">
+                        <p class="nc-section-kicker">SMART KALKULATOR</p>
+                        <h2>Oblicz orientacyjną cenę swojego pakietu</h2>
+                        <p class="nc-section-sub">
+                            Wybierz typ auta i zakres prac, a kalkulator policzy orientacyjny budżet.
+                            To nie jest sztywna wycena – chodzi o to, żebyś wiedział, w jakim przedziale cenowym się poruszamy.
+                        </p>
+                    </header>
+
+                    <div class="nc-pricing-calculator-grid">
+                        <!-- LEWA: wybór auta + usług -->
+                        <div class="nc-pricing-calculator reveal-on-scroll" id="nc-pricing-calculator">
+                            <div class="nc-pricing-calculator-inner">
+                                <!-- PRESETY -->
+                                <div class="nc-pricing-presets">
+                                    <p class="nc-pricing-step-label">Szybkie pakiety</p>
+                                    <div class="nc-pricing-presets-buttons">
+                                        <button type="button" class="nc-pricing-preset-btn" data-preset="stage1">Stage 1 – Odświeżenie</button>
+                                        <button type="button" class="nc-pricing-preset-btn" data-preset="stage2">Stage 2 – Korekta + ochrona</button>
+                                        <button type="button" class="nc-pricing-preset-btn" data-preset="fullnuke">Full Nuke – Full pakiet</button>
+                                    </div>
+                                </div>
+
+                                <div class="nc-pricing-step">
+                                    <p class="nc-pricing-step-label">1. Wybierz typ auta</p>
+                                    <div id="nc-pricing-size-buttons" class="nc-pricing-size-buttons">
+                                        <!-- przyciski typów auta generuje JS -->
+                                    </div>
+                                </div>
+
+                                <div class="nc-pricing-step">
+                                    <p class="nc-pricing-step-label">2. Zaznacz interesujące Cię usługi</p>
+                                    <div id="nc-pricing-services-list" class="nc-pricing-services-list">
+                                        <!-- lista usług generowana przez JS na podstawie configu -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PRAWA: podsumowanie -->
+                        <div class="nc-pricing-summary-card reveal-on-scroll">
+                            <h3>Orientacyjna wycena pakietu</h3>
+
+                            <p class="nc-pricing-summary-line">
+                                <span class="nc-pricing-summary-label">Typ auta:</span>
+                                <span class="nc-pricing-summary-value" id="nc-pricing-summary-car">Małe / miejskie</span>
+                            </p>
+                            <p class="nc-pricing-summary-line">
+                                <span class="nc-pricing-summary-label">Wybrane usługi:</span>
+                                <span class="nc-pricing-summary-value" id="nc-pricing-summary-count">0</span>
+                            </p>
+
+                            <p class="nc-pricing-summary-total">
+                                Suma orientacyjna: <span id="nc-pricing-summary-total">0 zł</span>
+                            </p>
+
+                            <p class="nc-pricing-summary-note">
+                                To tylko orientacyjny koszt na podstawie zaznaczonych opcji.
+                                Dokładną cenę potwierdzimy po oględzinach auta w studiu NukeCare.
+                            </p>
+
+                            <div class="nc-pricing-summary-buttons">
+                                <button type="button" class="nc-btn nc-btn--primary" id="nc-pricing-contact-btn">
+                                    Wyślij zapytanie z tym pakietem
+                                </button>
+                                <button type="button" class="nc-btn nc-btn--ghost" id="nc-pricing-reset-btn">
+                                    Reset kalkulatora
+                                </button>
+                            </div>
+
+                            <p class="nc-pricing-summary-footer">
+                                Po kliknięciu „Wyślij zapytanie” przejdziesz do formularza z automatycznie wpisanym opisem pakietu.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="nc-footer"></div>
+</div>
+
+<script src="assets/js/nav-footer.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pricing.js"></script>
+</body>
+</html>

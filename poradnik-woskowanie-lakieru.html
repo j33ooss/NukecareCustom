@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Jak poprawnie woskować lakier – Poradnik NukeCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Poradnik NukeCare: jak poprawnie woskować lakier – przygotowanie powierzchni, aplikacja wosku, docieranie, typowe błędy i praktyczne tipy detailera.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .nc-guide-page {
+            padding: 4rem 0 4.5rem;
+        }
+
+        .nc-guide-breadcrumbs {
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-guide-breadcrumbs a {
+            color: var(--nc-green);
+            text-decoration: none;
+        }
+
+        .nc-guide-breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .nc-guide-header {
+            margin-bottom: 2rem;
+        }
+
+        .nc-guide-category-label {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--nc-green);
+            margin-bottom: 0.4rem;
+        }
+
+        .nc-guide-title-main {
+            font-family: "Orbitron", system-ui;
+            font-size: 1.6rem;
+            margin: 0 0 0.6rem;
+        }
+
+        .nc-guide-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-guide-meta-pill::before {
+            content: "◎";
+            font-size: 0.6rem;
+            margin-right: 0.3rem;
+            color: var(--nc-pink);
+        }
+
+        .nc-guide-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+            gap: 2.2rem;
+            align-items: flex-start;
+        }
+
+        /* GALERIA */
+
+        .nc-guide-gallery {
+            background: rgba(5,5,12,0.96);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 1.2rem 1.2rem 1.4rem;
+            box-shadow: 0 0 35px rgba(0,0,0,0.8);
+            margin-bottom: 1.6rem;
+        }
+
+        .nc-guide-gallery-main {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-guide-gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nc-guide-gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.4rem;
+        }
+
+        .nc-guide-thumb-small {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: border-color 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+
+        .nc-guide-thumb-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nc-guide-thumb-small.is-active {
+            border-color: var(--nc-pink);
+            box-shadow: var(--nc-shadow-neon-pink);
+            transform: translateY(-1px);
+        }
+
+        /* TREŚĆ */
+
+        .nc-guide-content {
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: var(--nc-text);
+        }
+
+        .nc-guide-content p {
+            margin: 0 0 0.9rem;
+        }
+
+        .nc-guide-content h2 {
+            font-family: "Orbitron", system-ui;
+            font-size: 1.1rem;
+            margin: 1.4rem 0 0.6rem;
+        }
+
+        .nc-guide-content h3 {
+            font-size: 0.98rem;
+            margin: 1.1rem 0 0.4rem;
+        }
+
+        .nc-guide-content ul {
+            margin: 0.2rem 0 0.9rem;
+            padding-left: 1.2rem;
+        }
+
+        .nc-guide-content li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nc-guide-tip-box {
+            margin: 1.2rem 0;
+            padding: 0.9rem 1rem;
+            border-radius: 14px;
+            background: radial-gradient(circle at top left, rgba(255,0,168,0.13), rgba(5,5,12,0.98));
+            border: 1px solid rgba(255,0,168,0.4);
+            font-size: 0.88rem;
+        }
+
+        .nc-guide-tip-title {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            margin-bottom: 0.2rem;
+            color: var(--nc-pink);
+        }
+
+        .nc-guide-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .nc-guide-info-card {
+            background: rgba(10,10,22,0.96);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 1rem 1rem 1.1rem;
+            font-size: 0.88rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-guide-info-card h3 {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.92rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .nc-guide-info-list {
+            margin: 0.3rem 0 0;
+            padding-left: 1rem;
+            font-size: 0.86rem;
+        }
+
+        .nc-guide-info-list li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nc-guide-cta-card {
+            background: radial-gradient(circle at top, rgba(255,0,168,0.22), rgba(5,5,12,0.98));
+            border-radius: 16px;
+            border: 1px solid rgba(255,0,168,0.5);
+            padding: 1.1rem 1rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .nc-guide-cta-card p {
+            margin: 0 0 0.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .nc-guide-layout {
+                grid-template-columns: minmax(0, 1.2fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="nc-page">
+    <div class="nc-noise"></div>
+
+    <div id="nc-navbar"></div>
+
+    <main>
+        <section class="nc-guide-page nc-section">
+            <div class="nc-container">
+                <div class="nc-guide-breadcrumbs reveal-on-scroll">
+                    <a href="index.html">Strona główna</a> /
+                    <a href="poradnik.html">Poradniki</a> /
+                    <span>Jak poprawnie woskować lakier</span>
+                </div>
+
+                <header class="nc-guide-header reveal-on-scroll">
+                    <div class="nc-guide-category-label">Pielęgnacja / wosk</div>
+                    <h1 class="nc-guide-title-main">Jak poprawnie woskować lakier – krok po kroku</h1>
+                    <div class="nc-guide-meta-row">
+                        <span class="nc-guide-meta-pill">czas czytania: ~7 min</span>
+                        <span class="nc-guide-meta-pill">poziom: podstawowy</span>
+                        <span class="nc-guide-meta-pill">ostatnia aktualizacja: 2025</span>
+                    </div>
+                </header>
+
+                <div class="nc-guide-layout">
+                    <!-- LEWA: galeria + treść -->
+                    <article class="nc-guide-main">
+                        <!-- GALERIA -->
+                        <div class="nc-guide-gallery reveal-on-scroll" id="nc-guide-gallery">
+                            <div class="nc-guide-gallery-main">
+                                <!-- podmień obrazki na swoje -->
+                                <img id="nc-guide-main-img" src="assets/img/poradnik-wosk-1.jpg" alt="Aplikacja wosku na lakier">
+                            </div>
+                            <div class="nc-guide-gallery-thumbs">
+                                <div class="nc-guide-thumb-small is-active" data-src="assets/img/poradnik-wosk-1.jpg">
+                                    <img src="assets/img/poradnik-wosk-1.jpg" alt="Woskowanie auta – aplikacja">
+                                </div>
+                                <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-wosk-2.jpg">
+                                    <img src="assets/img/poradnik-wosk-2.jpg" alt="Docieranie wosku mikrofibrą">
+                                </div>
+                                <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-wosk-3.jpg">
+                                    <img src="assets/img/poradnik-wosk-3.jpg" alt="Lakier po woskowaniu – efekt kropli">
+                                </div>
+                                <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-wosk-4.jpg">
+                                    <img src="assets/img/poradnik-wosk-4.jpg" alt="Detailingowy garaż NukeCare">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TREŚĆ PORADNIKA -->
+                        <div class="nc-guide-content reveal-on-scroll">
+                            <p>
+                                Dobrze nałożony wosk potrafi mocno podbić <strong>połysk</strong> i <strong>hydrofobowość</strong> lakieru,
+                                a jednocześnie dodać mu lekkiej ochrony przed brudem i chemią. Źle nałożony – zostawi smugi,
+                                mazaje i wrażenie „taniego nabłyszczacza”.
+                                Ten poradnik pokazuje, jak zrobić to po NukeCare’owemu.
+                            </p>
+
+                            <h2>1. Rodzaje wosków – co w ogóle nakładasz?</h2>
+                            <p>
+                                Na rynku jest kilka podstawowych typów wosków:
+                            </p>
+                            <ul>
+                                <li><strong>wosk twardy (pasta)</strong> – najczęściej w puszce, wydajny, daje fajny „wet look”,</li>
+                                <li><strong>wosk miękki</strong> – łatwiejszy w aplikacji, czasem mniej trwały,</li>
+                                <li><strong>wosk w płynie / sealant</strong> – szybka aplikacja, często pod atomizerem,</li>
+                                <li><strong>hybrydy</strong> – miks naturalnych wosków (np. carnauba) z syntetykami.</li>
+                            </ul>
+                            <p>
+                                Nie ma jednej świętej odpowiedzi „co najlepsze”. Ważniejsze jest
+                                <strong>przygotowanie lakieru</strong> i sposób aplikacji, niż to,
+                                czy bierzesz wosk X czy Y.
+                            </p>
+
+                            <h2>2. Przygotowanie lakieru pod wosk</h2>
+                            <p>
+                                Wosk nie lubi brudu i starej chemii. Im lepiej przygotujesz powierzchnię,
+                                tym lepszy będzie efekt finalny:
+                            </p>
+                            <ul>
+                                <li>auto dokładnie umyte (idealnie: metoda na dwa wiadra),</li>
+                                <li>usunięty film drogowy i owady (bez przesady z chemią),</li>
+                                <li>spłukane i osuszone – bez zacieków,</li>
+                                <li>w idealnym świecie: <strong>dekontaminacja</strong> (np. produkt do usuwania osadów metalicznych, glinka),</li>
+                                <li>lakier chłodny, auto w cieniu.</li>
+                            </ul>
+
+                            <div class="nc-guide-tip-box">
+                                <div class="nc-guide-tip-title">Tip NukeCare</div>
+                                <p>
+                                    Jeśli auto było wcześniej robione u nas – często wystarczy dobre mycie i osuszenie,
+                                    bo lakier jest już przygotowany i wyrównany. Nie rób co tydzień agresywnej glinki – można
+                                    tym zrobić więcej szkody niż pożytku.
+                                </p>
+                            </div>
+
+                            <h2>3. Narzędzia do woskowania</h2>
+                            <ul>
+                                <li>aplikator z gąbki lub mikrofibry (najlepiej kilka sztuk),</li>
+                                <li>2–3 dobre mikrofibry do docierania (krótszy włos),</li>
+                                <li>źródło światła – żeby widzieć, gdzie już nałożyłeś wosk,</li>
+                                <li>sam wosk – dopasowany do typu wykończenia i Twoich oczekiwań (połysk / beading / trwałość).</li>
+                            </ul>
+
+                            <h2>4. Aplikacja wosku – jak nie przesadzić</h2>
+                            <h3>4.1. Ile produktu?</h3>
+                            <p>
+                                Najczęstszy błąd: <strong>za dużo wosku</strong>. Tutaj naprawdę działa zasada:
+                                „mniej znaczy lepiej”.
+                            </p>
+                            <ul>
+                                <li>nabierz <strong>cienką</strong> warstwę na aplikator,</li>
+                                <li>pracuj na małych fragmentach (np. pół maski, 1/3 drzwi),</li>
+                                <li>na lakierze ma być delikatna mgiełka, nie gruba „maź”.</li>
+                            </ul>
+
+                            <h3>4.2. Ruchy aplikacji</h3>
+                            <p>
+                                Możesz aplikować wosk:
+                            </p>
+                            <ul>
+                                <li>prostymi ruchami (lewo–prawo, góra–dół),</li>
+                                <li>lub delikatnymi „ósemkami” – ważne, żeby robić to równomiernie.</li>
+                            </ul>
+                            <p>
+                                Najważniejsze: nie „dokarmiaj” aplikatora co 2 sekundy. Pozwól mu popracować
+                                na tym, co już nabrał.
+                            </p>
+
+                            <h2>5. Czas wiązania (haze time)</h2>
+                            <p>
+                                Większość wosków wymaga chwili, żeby „złapać” – pojawia się delikatne przymglenie
+                                na lakierze. Producent zazwyczaj podaje orientacyjny czas:
+                            </p>
+                            <ul>
+                                <li>np. 3–5 minut,</li>
+                                <li>czasem „do efektu suchej mgiełki”.</li>
+                            </ul>
+                            <p>
+                                Nie zostawiaj wosku na godzinę, jeśli producent tego nie przewidział – szczególnie
+                                w cieplejszy dzień. Będzie go potem trudniej dotrzeć.
+                            </p>
+
+                            <h2>6. Docieranie wosku – żeby nie było smug</h2>
+                            <p>
+                                Do docierania używaj <strong>czystej, miękkiej mikrofibry</strong> o krótkim włosiu.
+                                Działa to najlepiej, gdy:
+                            </p>
+                            <ul>
+                                <li>składasz mikrofibrę na 4,</li>
+                                <li>pracujesz spokojnymi, prostymi ruchami,</li>
+                                <li>nie dociskasz jak do polerki – wosk ma się „ślizgać” po lakierze.</li>
+                            </ul>
+
+                            <div class="nc-guide-tip-box">
+                                <div class="nc-guide-tip-title">Tip NukeCare</div>
+                                <p>
+                                    Jeśli widzisz smugi – spróbuj delikatnie „musnąć” je mikrofibrą z odrobiną QD
+                                    (quick detailer) kompatybilnym z woskiem. Tylko nie przesadzaj, żeby nie zabić efektu.
+                                </p>
+                            </div>
+
+                            <h2>7. Jedna warstwa czy dwie?</h2>
+                            <p>
+                                W większości przypadków jedna równomierna warstwa wosku jest zupełnie wystarczająca.
+                                Druga może dodać:
+                            </p>
+                            <ul>
+                                <li>trochę więcej głębi / połysku,</li>
+                                <li>trochę więcej ochrony.</li>
+                            </ul>
+                            <p>
+                                Jeśli nakładasz dwie warstwy – zrób to zgodnie z tym, co sugeruje producent
+                                (np. druga warstwa po 1–2 godzinach, a czasem po dobie).
+                            </p>
+
+                            <h2>8. Jak często woskować?</h2>
+                            <p>
+                                To zależy od:
+                            </p>
+                            <ul>
+                                <li>tego, ile auto jeździ,</li>
+                                <li>warunków (miasto / trasa / myjnie),</li>
+                                <li>rodzaju wosku.</li>
+                            </ul>
+                            <p>
+                                W praktyce:
+                            </p>
+                            <ul>
+                                <li>wosk klasyczny – co 1–3 miesiące,</li>
+                                <li>spray sealant – czasem nawet co 2–4 mycia, jako „booster”.</li>
+                            </ul>
+
+                            <h2>9. Czego nie robić przy woskowaniu</h2>
+                            <ul>
+                                <li>nie woskować na gorącym lakierze w pełnym słońcu,</li>
+                                <li>nie przesadzać z ilością wosku,</li>
+                                <li>nie docierać wosku brudną, zużytą mikrofibrą,</li>
+                                <li>nie mieszać losowo chemii (silne APC + wosk + QD w jednym myciu).</li>
+                            </ul>
+
+                            <h2>Checklista NukeCare – woskowanie lakieru</h2>
+                            <ul>
+                                <li>umyj auto i dokładnie osusz,</li>
+                                <li>sprawdź, czy lakier jest czysty (bez piasku, osadów),</li>
+                                <li>nałóż cienką warstwę wosku na mały fragment,</li>
+                                <li>odczekaj czas zalecony przez producenta,</li>
+                                <li>dotrzyj miękką mikrofibrą,</li>
+                                <li>powtórz na kolejnych elementach,</li>
+                                <li>opcjonalnie: nałóż drugą warstwę po przerwie.</li>
+                            </ul>
+
+                            <h2>Podsumowanie</h2>
+                            <p>
+                                Woskowanie lakieru to jedna z tych czynności, które robią ogromną różnicę wizualną,
+                                a jednocześnie można je robić samemu w garażu. Kluczem jest cierpliwość,
+                                cienka warstwa produktu i odpowiednia mikrofibra.
+                            </p>
+                            <p>
+                                Jeśli chcesz, żebyśmy przygotowali lakier pod wosk za Ciebie – z polerką, dekontaminacją
+                                i całym pakietem NukeCare – po prostu odezwij się. Ty potem tylko podbijasz efekt
+                                dobrym myciem i ewentualnym „boosterem”.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRAWA: boxy informacyjne / CTA -->
+                    <aside class="nc-guide-aside">
+                        <div class="nc-guide-info-card reveal-on-scroll">
+                            <h3>Ten poradnik dotyczy</h3>
+                            <ul class="nc-guide-info-list">
+                                <li>woskowania lakieru po myciu,</li>
+                                <li>aut bez powłoki oraz z powłoką + topper,</li>
+                                <li>samodzielnej pielęgnacji w garażu.</li>
+                            </ul>
+                        </div>
+
+                        <div class="nc-guide-info-card reveal-on-scroll">
+                            <h3>Najczęstsze błędy</h3>
+                            <ul class="nc-guide-info-list">
+                                <li>nakładanie zbyt grubej warstwy wosku,</li>
+                                <li>woskowanie w pełnym słońcu na gorącym lakierze,</li>
+                                <li>docieranie brudną, „martwą” mikrofibrą,</li>
+                                <li>nakładanie wosku na niedomyty lakier.</li>
+                            </ul>
+                        </div>
+
+                        <div class="nc-guide-cta-card reveal-on-scroll">
+                            <p><strong>Chcesz, żeby NukeCare przygotowało lakier pod wosk?</strong></p>
+                            <p>
+                                Odezwij się do nas na
+                                <a href="https://www.instagram.com/nukecare" target="_blank">Instagramie @nukecare</a>
+                                albo przez formularz – dobierzemy pakiet pod Twoje auto.
+                            </p>
+                            <a href="kontakt.html" class="nc-btn nc-btn--primary" style="margin-top:0.4rem;">
+                                Umów pakiet detailingu
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="nc-footer"></div>
+</div>
+
+<script src="assets/js/nav-footer.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    // Prosta galeria – kliknięcie miniatury podmienia główne zdjęcie
+    document.addEventListener("DOMContentLoaded", () => {
+        const mainImg = document.getElementById("nc-guide-main-img");
+        const thumbs = document.querySelectorAll(".nc-guide-thumb-small");
+
+        if (!mainImg || !thumbs.length) return;
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener("click", () => {
+                const src = thumb.getAttribute("data-src");
+                if (!src) return;
+
+                mainImg.src = src;
+
+                thumbs.forEach(t => t.classList.remove("is-active"));
+                thumb.classList.add("is-active");
+            });
+        });
+    });
+</script>
+</body>
+</html>

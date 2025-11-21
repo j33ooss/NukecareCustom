@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Jak poprawnie myć auto po detailingu / ceramice – Poradnik NukeCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Poradnik NukeCare: jak poprawnie myć auto po detailingu, powłoce ceramicznej lub woskowaniu. Dwuwiaderkowe mycie, piana, bezpieczna chemia i typowe błędy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .nc-guide-page {
+            padding: 4rem 0 4.5rem;
+        }
+
+        .nc-guide-breadcrumbs {
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-guide-breadcrumbs a {
+            color: var(--nc-green);
+            text-decoration: none;
+        }
+
+        .nc-guide-breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .nc-guide-header {
+            margin-bottom: 2rem;
+        }
+
+        .nc-guide-category-label {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--nc-green);
+            margin-bottom: 0.4rem;
+        }
+
+        .nc-guide-title-main {
+            font-family: "Orbitron", system-ui;
+            font-size: 1.6rem;
+            margin: 0 0 0.6rem;
+        }
+
+        .nc-guide-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-guide-meta-pill::before {
+            content: "◎";
+            font-size: 0.6rem;
+            margin-right: 0.3rem;
+            color: var(--nc-pink);
+        }
+
+        .nc-guide-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr);
+            gap: 2.2rem;
+            align-items: flex-start;
+        }
+
+        /* GALERIA */
+
+        .nc-guide-gallery {
+            background: rgba(5,5,12,0.96);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 1.2rem 1.2rem 1.4rem;
+            box-shadow: 0 0 35px rgba(0,0,0,0.8);
+            margin-bottom: 1.6rem;
+        }
+
+        .nc-guide-gallery-main {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-guide-gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nc-guide-gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.4rem;
+        }
+
+        .nc-guide-thumb-small {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: border-color 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+        }
+
+        .nc-guide-thumb-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .nc-guide-thumb-small.is-active {
+            border-color: var(--nc-pink);
+            box-shadow: var(--nc-shadow-neon-pink);
+            transform: translateY(-1px);
+        }
+
+        /* TREŚĆ */
+
+        .nc-guide-content {
+            font-size: 0.94rem;
+            line-height: 1.6;
+            color: var(--nc-text);
+        }
+
+        .nc-guide-content p {
+            margin: 0 0 0.9rem;
+        }
+
+        .nc-guide-content h2 {
+            font-family: "Orbitron", system-ui;
+            font-size: 1.1rem;
+            margin: 1.4rem 0 0.6rem;
+        }
+
+        .nc-guide-content h3 {
+            font-size: 0.98rem;
+            margin: 1.1rem 0 0.4rem;
+        }
+
+        .nc-guide-content ul {
+            margin: 0.2rem 0 0.9rem;
+            padding-left: 1.2rem;
+        }
+
+        .nc-guide-content li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nc-guide-tip-box {
+            margin: 1.2rem 0;
+            padding: 0.9rem 1rem;
+            border-radius: 14px;
+            background: radial-gradient(circle at top left, rgba(57,255,20,0.18), rgba(5,5,12,0.98));
+            border: 1px solid rgba(57,255,20,0.4);
+            font-size: 0.88rem;
+        }
+
+        .nc-guide-tip-title {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            margin-bottom: 0.2rem;
+            color: var(--nc-green);
+        }
+
+        .nc-guide-aside {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .nc-guide-info-card {
+            background: rgba(10,10,22,0.96);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 1rem 1rem 1.1rem;
+            font-size: 0.88rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-guide-info-card h3 {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.92rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .nc-guide-info-list {
+            margin: 0.3rem 0 0;
+            padding-left: 1rem;
+            font-size: 0.86rem;
+        }
+
+        .nc-guide-info-list li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nc-guide-cta-card {
+            background: radial-gradient(circle at top, rgba(255,0,168,0.22), rgba(5,5,12,0.98));
+            border-radius: 16px;
+            border: 1px solid rgba(255,0,168,0.5);
+            padding: 1.1rem 1rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .nc-guide-cta-card p {
+            margin: 0 0 0.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .nc-guide-layout {
+                grid-template-columns: minmax(0, 1.2fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="nc-page">
+    <div class="nc-noise"></div>
+
+    <div id="nc-navbar"></div>
+
+    <main>
+        <section class="nc-guide-page nc-section">
+            <div class="nc-container">
+                <div class="nc-guide-breadcrumbs reveal-on-scroll">
+                    <a href="index.html">Strona główna</a> /
+                    <a href="poradnik.html">Poradniki</a> /
+                    <span>Jak poprawnie myć auto po detailingu / ceramice</span>
+                </div>
+
+                <header class="nc-guide-header reveal-on-scroll">
+                    <div class="nc-guide-category-label">Pielęgnacja / mycie</div>
+                    <h1 class="nc-guide-title-main">Jak poprawnie myć auto po detailingu / ceramice</h1>
+                    <div class="nc-guide-meta-row">
+                        <span class="nc-guide-meta-pill">czas czytania: ~6 min</span>
+                        <span class="nc-guide-meta-pill">poziom: podstawowy</span>
+                        <span class="nc-guide-meta-pill">ostatnia aktualizacja: 2025</span>
+                    </div>
+                </header>
+
+                <div class="nc-guide-layout">
+                    <!-- LEWA: galeria + treść -->
+                    <article class="nc-guide-main">
+                        <!-- GALERIA -->
+                        <div class="nc-guide-gallery reveal-on-scroll" id="nc-guide-gallery">
+                            <div class="nc-guide-gallery-main">
+                                <!-- podmień obrazki na swoje -->
+                                <img id="nc-guide-main-img" src="assets/img/poradnik-mycie-1.jpg" alt="Mycie auta po detailingu NukeCare">
+                            </div>
+                            <div class="nc-guide-gallery-thumbs">
+                                <div class="nc-guide-thumb-small is-active" data-src="assets/img/poradnik-mycie-1.jpg">
+                                    <img src="assets/img/poradnik-mycie-1.jpg" alt="Mycie auta pianą aktywną">
+                                </div>
+                                <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-mycie-2.jpg">
+                                    <img src="assets/img/poradnik-mycie-2.jpg" alt="Spłukiwanie auta pod ciśnieniem">
+                                </div>
+                                <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-mycie-3.jpg">
+                                    <img src="assets/img/poradnik-mycie-3.jpg" alt="Mycie ręczne rękawicą z mikrofibry">
+                                </div>
+                                <div class="nc-guide-thumb-small" data-src="assets/img/poradnik-mycie-4.jpg">
+                                    <img src="assets/img/poradnik-mycie-4.jpg" alt="Osuszanie auta ręcznikiem z mikrofibry">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TREŚĆ PORADNIKA -->
+                        <div class="nc-guide-content reveal-on-scroll">
+                            <p>
+                                Po detailingu, powłoce ceramicznej lub solidnym woskowaniu auto wygląda jak nowe.
+                                Żeby ten efekt utrzymać jak najdłużej, kluczowe jest <strong>prawidłowe mycie</strong>.
+                                Ten poradnik to gotowa instrukcja, którą możesz przekazywać klientom po odbiorze auta
+                                – albo stosować u siebie w garażu.
+                            </p>
+
+                            <h2>1. Pierwsze dni po detailingu / ceramice</h2>
+                            <p>
+                                Jeśli auto świeżo opuściło NukeCare po aplikacji powłoki lub wosku, pierwsze dni są
+                                najważniejsze. Materiał musi się związać z lakierem – w tym czasie najlepiej:
+                            </p>
+                            <ul>
+                                <li>unikać myjni automatycznych i szczotkowych,</li>
+                                <li>unikać agresywnej chemii (mocne kwasy/alkalia),</li>
+                                <li>nie skrobać lakieru „na sucho” (np. rękawiczką, gąbką na parkingu),</li>
+                                <li>nie trzaskać karcherem z bardzo małej odległości bezpośrednio w krawędzie folii / emblematy.</li>
+                            </ul>
+
+                            <div class="nc-guide-tip-box">
+                                <div class="nc-guide-tip-title">Tip NukeCare</div>
+                                <p>
+                                    Jeśli po kilku dniach auto złapie lekki brud – lepiej przepłukać je delikatnie
+                                    na myjni bezdotykowej samą wodą lub programem z neutralną pianą,
+                                    niż trzeć suchy lakier rękawiczką czy szmatką.
+                                </p>
+                            </div>
+
+                            <h2>2. Zestaw do mycia, który naprawdę działa</h2>
+                            <p>
+                                Niezależnie od tego, czy myjesz auto sam, czy klient robi to później – warto trzymać się
+                                sprawdzonego zestawu:
+                            </p>
+                            <ul>
+                                <li>2 wiadra z kratkami (metoda „na dwa wiadra”),</li>
+                                <li>szampon <strong>pH neutralny</strong> (bez „silnych” dodatków typu TFR),</li>
+                                <li>rękawica z mikrofibry lub wełny (nie gąbka z marketu),</li>
+                                <li>miękki ręcznik z mikrofibry do osuszania,</li>
+                                <li>opcjonalnie: opryskiwacz z pre-washem / pianownica na myjni bezdotykowej.</li>
+                            </ul>
+
+                            <h2>3. Dwuwiaderkowe mycie krok po kroku</h2>
+                            <h3>3.1. Spłukanie wstępne</h3>
+                            <p>
+                                Zaczynasz od dokładnego spłukania auta wodą pod ciśnieniem – od dołu do góry
+                                lub klasycznie z góry na dół, by zbić jak najwięcej luźnego brudu.
+                            </p>
+
+                            <h3>3.2. Piana / pre-wash</h3>
+                            <p>
+                                Jeśli masz możliwość – nałóż na auto pianę (z myjni lub z własnej pianownicy).
+                                Zostaw na kilka minut, żeby brud „odkleił się” od lakieru, a potem spłucz.
+                            </p>
+
+                            <h3>3.3. Mycie ręczne – metoda na dwa wiadra</h3>
+                            <ul>
+                                <li>wiadro 1 – roztwór szamponu,</li>
+                                <li>wiadro 2 – czysta woda do płukania rękawicy.</li>
+                            </ul>
+                            <p>
+                                Zanurzasz rękawicę w szamponie, myjesz fragment auta prostymi ruchami (nie kółka),
+                                płuczesz rękawicę w czystej wodzie – i dopiero znów do szamponu.
+                            </p>
+
+                            <div class="nc-guide-tip-box">
+                                <div class="nc-guide-tip-title">Tip NukeCare</div>
+                                <p>
+                                    Myj auto od góry do dołu – najbrudniejsze elementy (progi, zderzaki dół) zostaw
+                                    na sam koniec. Dzięki temu najmniej rysujesz lakier.
+                                </p>
+                            </div>
+
+                            <h2>4. Myjnia bezdotykowa – jak robić to mądrze</h2>
+                            <p>
+                                Jeśli korzystasz z myjni bezdotykowej, potraktuj ją jak punkt „płukania i wstępnego mycia”,
+                                a nie pełnoprawne mycie premium:
+                            </p>
+                            <ul>
+                                <li>używaj programu z pianą / pre-washem, ale nie trzymaj lancy zbyt blisko lakieru,</li>
+                                <li>po spłukaniu piany – program z czystą wodą / wodą demineralizowaną,</li>
+                                <li>jeśli masz rękawicę i swój szampon – możesz zrobić mycie ręczne na placu (jeśli regulamin pozwala),</li>
+                                <li>nie używaj szczotek z myjni – to najprostszy sposób na nowe rysy.</li>
+                            </ul>
+
+                            <h2>5. Osuszanie – klucz do braku zacieków</h2>
+                            <p>
+                                Po spłukaniu auta najlepiej <strong>od razu</strong> je osuszyć:
+                            </p>
+                            <ul>
+                                <li>użyj dużego ręcznika z mikrofibry o wysokiej gramaturze,</li>
+                                <li>nie „trzyj” ręcznikiem – przykładaj i przeciągaj go delikatnie po lakierze,</li>
+                                <li>unikać osuszania zwykłą ścierką / ręcznikiem papierowym.</li>
+                            </ul>
+
+                            <div class="nc-guide-tip-box">
+                                <div class="nc-guide-tip-title">Tip NukeCare</div>
+                                <p>
+                                    Jeśli masz powłokę ceramiczną – dobrze wykonane osuszanie zajmuje dosłownie chwilę.
+                                    Woda „ucieka” z lakieru, a ręcznik zbiera resztę bez wysiłku.
+                                </p>
+                            </div>
+
+                            <h2>6. Czego unikać, żeby nie zabić efektu NukeCare</h2>
+                            <ul>
+                                <li>myjni szczotkowych (szczególnie „starych” instalacji),</li>
+                                <li>mocnych środków typu „do felg” na cały lakier,</li>
+                                <li>szorstkich gąbek z marketu / kuchennych zmywaków,</li>
+                                <li>„docierania kurzu” na sucho mikrofibrą (na parkingu),</li>
+                                <li>mycia auta w pełnym słońcu przy wysokiej temperaturze (zacieki, waterspoty).</li>
+                            </ul>
+
+                            <h2>7. Checklista dla klienta NukeCare</h2>
+                            <p>
+                                Możesz śmiało skopiować tę listę i wysyłać ją klientom razem ze zdjęciami
+                                po odbiorze auta:
+                            </p>
+                            <ul>
+                                <li>myj auto na myjni bezdotykowej lub ręcznie,</li>
+                                <li>używaj piany + szamponu pH neutralnego,</li>
+                                <li>myj metodą „na dwa wiadra”,</li>
+                                <li>używaj rękawicy z mikrofibry / wełny,</li>
+                                <li>po myciu osusz auto miękkim ręcznikiem,</li>
+                                <li>nie korzystaj ze szczotek na myjni,</li>
+                                <li>nie stosuj mocnej chemii bez konsultacji.</li>
+                            </ul>
+
+                            <h2>Podsumowanie</h2>
+                            <p>
+                                Prawidłowe mycie to 50% sukcesu w utrzymaniu efektu detailingu, wosku czy ceramiki.
+                                Z dobrym zestawem i prostą procedurą auto potrafi wyglądać świeżo naprawdę długo.
+                            </p>
+                            <p>
+                                Jeśli nie masz pewności, czy dany środek lub sposób mycia będzie ok dla Twojego auta –
+                                po prostu napisz do nas. Lepiej zapytać, niż walczyć potem z nowymi rysami.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PRAWA: boxy informacyjne / CTA -->
+                    <aside class="nc-guide-aside">
+                        <div class="nc-guide-info-card reveal-on-scroll">
+                            <h3>Ten poradnik dotyczy</h3>
+                            <ul class="nc-guide-info-list">
+                                <li>aut po detailingu zewnętrznym,</li>
+                                <li>aut po powłoce ceramicznej lub woskowaniu,</li>
+                                <li>mycia na myjni bezdotykowej i ręcznego w garażu.</li>
+                            </ul>
+                        </div>
+
+                        <div class="nc-guide-info-card reveal-on-scroll">
+                            <h3>Najczęstsze błędy</h3>
+                            <ul class="nc-guide-info-list">
+                                <li>mycie szczotką na myjni automatycznej,</li>
+                                <li>używanie zbyt mocnej chemii na cały lakier,</li>
+                                <li>przecieranie kurzu na sucho „byle jaką” szmatką,</li>
+                                <li>brak osuszania – zacieki i waterspoty.</li>
+                            </ul>
+                        </div>
+
+                        <div class="nc-guide-cta-card reveal-on-scroll">
+                            <p><strong>Chcesz, żebyśmy zajęli się Twoim autem?</strong></p>
+                            <p>
+                                Najłatwiej złapać nas przez
+                                <a href="https://www.instagram.com/nukecare" target="_blank">Instagram @nukecare</a>
+                                albo klasycznie przez formularz na stronie.
+                            </p>
+                            <a href="kontakt.html" class="nc-btn nc-btn--primary" style="margin-top:0.4rem;">
+                                Umów termin w NukeCare
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="nc-footer"></div>
+</div>
+
+<script src="assets/js/nav-footer.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+    // Prosta galeria – kliknięcie miniatury podmienia główne zdjęcie
+    document.addEventListener("DOMContentLoaded", () => {
+        const mainImg = document.getElementById("nc-guide-main-img");
+        const thumbs = document.querySelectorAll(".nc-guide-thumb-small");
+
+        if (!mainImg || !thumbs.length) return;
+
+        thumbs.forEach(thumb => {
+            thumb.addEventListener("click", () => {
+                const src = thumb.getAttribute("data-src");
+                if (!src) return;
+
+                mainImg.src = src;
+
+                thumbs.forEach(t => t.classList.remove("is-active"));
+                thumb.classList.add("is-active");
+            });
+        });
+    });
+</script>
+</body>
+</html>

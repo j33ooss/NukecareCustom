@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kontakt – NukeCare Custom</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontakt z NukeCare – studio detailingu, folii PPF, oklejania i tuningu optycznego. Pożarzyce 14, Jordanów Śląski. Umów termin lub wyceń pakiet.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Drobne style tylko dla strony kontakt -->
+    <style>
+        .nc-contact-wrapper {
+            padding: 4rem 0 4.5rem;
+        }
+        .nc-contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+            gap: 2rem;
+            margin-top: 2.4rem;
+        }
+        .nc-contact-card {
+            background: rgba(10,10,22,0.96);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 1.6rem 1.5rem 1.8rem;
+            box-shadow: 0 0 35px rgba(0,0,0,0.7);
+        }
+        .nc-contact-card h3 {
+            font-family: "Orbitron", system-ui;
+            font-size: 1rem;
+            margin-top: 0;
+            margin-bottom: 0.6rem;
+        }
+        .nc-contact-card p {
+            margin: 0 0 0.4rem;
+            font-size: 0.9rem;
+            color: var(--nc-text-muted);
+        }
+        .nc-contact-hours p {
+            margin: 0 0 0.25rem;
+        }
+        .nc-contact-social a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-right: 0.8rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--nc-green);
+            text-decoration: none;
+        }
+        .nc-contact-social a::before {
+            content: "◎";
+            font-size: 0.7rem;
+            color: var(--nc-pink);
+        }
+
+        .nc-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem 1.1rem;
+        }
+        .nc-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .nc-form-group--full {
+            grid-column: 1 / -1;
+        }
+        .nc-form-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-family: "Orbitron", system-ui;
+            color: var(--nc-text-muted);
+        }
+        .nc-form-label span {
+            color: var(--nc-pink);
+        }
+        .nc-input, .nc-textarea, .nc-select {
+            background: rgba(5,5,10,0.9);
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.16);
+            padding: 0.7rem 0.9rem;
+            font-size: 0.9rem;
+            color: var(--nc-text);
+            font-family: "Roboto", system-ui, sans-serif;
+            outline: none;
+            transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out, background 0.2s ease-out;
+        }
+        .nc-textarea {
+            min-height: 120px;
+            border-radius: 18px;
+            resize: vertical;
+        }
+        .nc-input:focus, .nc-textarea:focus, .nc-select:focus {
+            border-color: var(--nc-pink);
+            box-shadow: 0 0 0 1px rgba(255,0,168,0.4);
+            background: rgba(5,5,15,0.95);
+        }
+        .nc-contact-consent {
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.45rem;
+        }
+        .nc-contact-consent input[type="checkbox"] {
+            margin-top: 0.15rem;
+        }
+        .nc-contact-actions {
+            grid-column: 1 / -1;
+            margin-top: 0.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+        }
+        .nc-contact-hint {
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+        }
+
+        /* honeypot – ukryte przed użytkownikiem */
+        .nc-hp {
+            position: absolute;
+            left: -9999px;
+            top: -9999px;
+            opacity: 0;
+            pointer-events: none;
+            height: 0;
+            width: 0;
+        }
+
+        .nc-contact-map {
+            margin-top: 2.5rem;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 0 35px rgba(0,0,0,0.7);
+        }
+        .nc-contact-map iframe {
+            width: 100%;
+            min-height: 260px;
+            border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .nc-contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .nc-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="nc-page">
+    <div class="nc-noise"></div>
+
+    <!-- NAVBAR (partials/navbar.html) -->
+    <div id="nc-navbar"></div>
+
+    <main>
+        <section class="nc-contact-wrapper nc-section">
+            <div class="nc-container">
+                <header class="nc-section-header reveal-on-scroll">
+                    <p class="nc-section-kicker">KONTAKT &amp; REZERWACJA</p>
+                    <h2>Umów termin w NukeCare</h2>
+                    <p class="nc-section-sub">
+                        Napisz, co chcesz zrobić przy aucie, a odezwiemy się z propozycją terminu i pakietu.
+                        Możesz też zawsze zadzwonić lub napisać na Instagramie / TikToku.
+                    </p>
+                </header>
+
+                <div class="nc-contact-grid">
+                    <!-- LEFT: dane kontaktowe, godziny pracy, social -->
+                    <div class="nc-contact-card reveal-on-scroll">
+                        <h3>Gdzie działamy?</h3>
+                        <p><strong>NukeCare – Detailing &amp; Motor Performance</strong></p>
+                        <p>Pożarzyce 14<br>55-065 Jordanów Śląski<br>Polska</p>
+
+                        <div style="margin: 1rem 0;"></div>
+
+                        <h3>Kontakt</h3>
+                        <p>tel. <a href="tel:+48789411414">+48 789 411 414</a></p>
+                        <p>e-mail: <a href="mailto:nukecaredmp@gmail.com">nukecaredmp@gmail.com</a></p>
+
+                        <div style="margin: 1rem 0;"></div>
+
+                        <h3>Godziny pracy</h3>
+                        <div class="nc-contact-hours">
+                            <p>poniedziałek: 08:00 – 18:00</p>
+                            <p>wtorek: 08:00 – 16:00</p>
+                            <p>środa: 08:00 – 18:00</p>
+                            <p>czwartek: 08:00 – 18:00</p>
+                            <p>piątek: 08:00 – 16:00</p>
+                            <p>sobota: 09:00 – 15:00</p>
+                            <p>niedziela: <span style="color:#ff5f5f;">ZAMKNIĘTE</span></p>
+                        </div>
+
+                        <div style="margin: 1.2rem 0;"></div>
+
+                        <h3>Social media</h3>
+                        <p class="nc-contact-social">
+                            <a href="https://www.instagram.com/nukecare" target="_blank">Instagram @nukecare</a>
+                            <a href="https://www.tiktok.com/@nukecare777" target="_blank">TikTok @nukecare777</a>
+                            <a href="https://www.facebook.com/nukecare33" target="_blank">Facebook /nukecare33</a>
+                        </p>
+                        <p style="font-size:0.8rem; color:var(--nc-text-muted); margin-top:0.6rem;">
+                            Na socialach wrzucamy najwięcej – rolki z metamorfoz, shortsy z aplikacji folii i ceramiki, before/after i backstage ze studia.
+                        </p>
+                    </div>
+
+                    <!-- RIGHT: formularz -->
+                    <div class="nc-contact-card reveal-on-scroll">
+                        <h3>Formularz kontaktowy</h3>
+                        <p style="font-size:0.86rem; color:var(--nc-text-muted); margin-bottom:1rem;">
+                            Wypełnij krótko poniższe pola – im więcej konkretów, tym szybciej dobierzemy dla Ciebie sensowny pakiet.
+                        </p>
+
+                        <form class="nc-form" action="send-contact.php" method="post" autocomplete="off">
+                            <!-- honeypot anty-spam -->
+                            <div class="nc-hp">
+                                <label>Jeśli widzisz to pole, zostaw je puste</label>
+                                <input type="text" name="website">
+                            </div>
+
+                            <div class="nc-form-group">
+                                <label class="nc-form-label" for="name">Imię i nazwisko <span>*</span></label>
+                                <input class="nc-input" type="text" id="name" name="name" required maxlength="100" placeholder="Jak mamy się do Ciebie zwracać?">
+                            </div>
+
+                            <div class="nc-form-group">
+                                <label class="nc-form-label" for="email">E-mail <span>*</span></label>
+                                <input class="nc-input" type="email" id="email" name="email" required maxlength="120" placeholder="Na ten adres odpiszemy">
+                            </div>
+
+                            <div class="nc-form-group">
+                                <label class="nc-form-label" for="phone">Telefon</label>
+                                <input class="nc-input" type="tel" id="phone" name="phone" maxlength="30" placeholder="Opcjonalnie, np. 789 411 414">
+                            </div>
+
+                            <div class="nc-form-group">
+                                <label class="nc-form-label" for="service">Zakres usługi</label>
+                                <select class="nc-select" id="service" name="service">
+                                    <option value="">Wybierz (opcjonalnie)</option>
+                                    <option value="Detailing zewnętrzny">Detailing zewnętrzny</option>
+                                    <option value="Detailing wnętrza">Detailing wnętrza</option>
+                                    <option value="Korekta lakieru">Korekta lakieru</option>
+                                    <option value="Powłoka ceramiczna">Powłoka ceramiczna</option>
+                                    <option value="Folie PPF">Folie PPF</option>
+                                    <option value="Oklejanie / zmiana koloru">Oklejanie / zmiana koloru</option>
+                                    <option value="Przyciemnianie szyb">Przyciemnianie szyb</option>
+                                    <option value="Tuning optyczny">Tuning optyczny</option>
+                                    <option value="Inne">Inne</option>
+                                </select>
+                            </div>
+
+                            <div class="nc-form-group nc-form-group--full">
+                                <label class="nc-form-label" for="message">Opisz krótko, co chcesz zrobić <span>*</span></label>
+                                <textarea class="nc-textarea" id="message" name="message" required minlength="10" maxlength="2000" placeholder="Np. korekta lakieru + powłoka ceramiczna, auto: marka/model, rocznik, kolor, ogólny stan"></textarea>
+                            </div>
+
+                            <div class="nc-form-group nc-form-group--full">
+                                <label class="nc-contact-consent">
+                                    <input type="checkbox" name="rodo" required>
+                                    <span>Wyrażam zgodę na kontakt w celu odpowiedzi na moje zapytanie i przetwarzanie podanych danych zgodnie z polityką prywatności NukeCare.</span>
+                                </label>
+                            </div>
+
+                            <div class="nc-contact-actions">
+                                <button type="submit" class="nc-btn nc-btn--primary">
+                                    Wyślij zapytanie
+                                </button>
+                                <p class="nc-contact-hint">
+                                    Odpowiadamy zazwyczaj w godzinach pracy studia.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- MAPA -->
+                <div class="nc-contact-map reveal-on-scroll">
+                    <iframe
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps?q=Po%C5%BCarzyce%2014%2C%2055-065%20Jordan%C3%B3w%20%C5%9Al%C4%85ski&output=embed">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER (partials/footer.html) -->
+    <div id="nc-footer"></div>
+</div>
+
+<script src="assets/js/nav-footer.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>

@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Realizacje – NukeCare Detailing & Motor Performance</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Realizacje NukeCare – wybrane projekty detailingu, PPF, oklejania folią, przyciemniania szyb i tuningu optycznego. Zobacz, jak zmieniamy auta.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .nc-projects-page {
+            padding: 4rem 0 4.5rem;
+        }
+
+        .nc-projects-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .nc-projects-lead {
+            font-size: 0.94rem;
+            color: var(--nc-text-muted);
+            max-width: 780px;
+        }
+
+        .nc-projects-meta-strip {
+            margin-top: 1.6rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-projects-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nc-projects-meta-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--nc-pink), var(--nc-green));
+            box-shadow: 0 0 12px rgba(255,0,168,0.7);
+        }
+
+        /* Filtry */
+
+        .nc-projects-filters-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 1.8rem;
+        }
+
+        .nc-projects-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .nc-project-filter-btn {
+            border-radius: 999px;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.25);
+            background: rgba(5,5,10,0.9);
+            color: var(--nc-text-muted);
+            cursor: pointer;
+            transition: background 0.2s ease-out, border-color 0.2s ease-out,
+                        color 0.2s ease-out, box-shadow 0.2s ease-out,
+                        transform 0.2s ease-out;
+        }
+
+        .nc-project-filter-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .nc-project-filter-btn.is-active {
+            color: #fff;
+            border-color: var(--nc-pink);
+            box-shadow: var(--nc-shadow-neon-pink);
+            background: radial-gradient(circle at top, rgba(255,0,168,0.35), rgba(5,5,10,0.98));
+        }
+
+        .nc-projects-view-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-toggle-pill {
+            position: relative;
+            width: 46px;
+            height: 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(5,5,10,0.9);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            padding: 2px;
+        }
+
+        .nc-toggle-pill-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--nc-pink), var(--nc-green));
+            box-shadow: 0 0 10px rgba(255,0,168,0.7);
+            transform: translateX(0);
+            transition: transform 0.2s ease-out;
+        }
+
+        .nc-toggle-pill.is-alt .nc-toggle-pill-thumb {
+            transform: translateX(22px);
+        }
+
+        /* Layout projektów */
+
+        .nc-projects-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.1fr);
+            gap: 2.2rem;
+        }
+
+        @media (max-width: 960px) {
+            .nc-projects-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        /* Grid kart */
+
+        .nc-projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.4rem;
+        }
+
+        .nc-projects-grid.is-wide {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @media (max-width: 1024px) {
+            .nc-projects-grid,
+            .nc-projects-grid.is-wide {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nc-projects-grid,
+            .nc-projects-grid.is-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nc-project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: rgba(10,10,22,0.96);
+            border: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s ease-out;
+        }
+
+        .nc-project-card::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at top, rgba(255,0,168,0.22), transparent 55%),
+                radial-gradient(circle at bottom, rgba(57,255,20,0.18), transparent 65%);
+            opacity: 0;
+            mix-blend-mode: soft-light;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .nc-project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,0.24);
+            box-shadow: var(--nc-shadow-neon-pink);
+        }
+
+        .nc-project-card:hover::before {
+            opacity: 1;
+        }
+
+        .nc-project-thumb {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+
+        .nc-project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1.03);
+            transition: transform 0.4s ease-out;
+        }
+
+        .nc-project-card:hover .nc-project-thumb img {
+            transform: scale(1.08);
+        }
+
+        .nc-project-label {
+            position: absolute;
+            left: 0.9rem;
+            bottom: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            background: rgba(0,0,0,0.7);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: var(--nc-green);
+            font-family: "Orbitron", system-ui;
+        }
+
+        .nc-project-label-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--nc-pink);
+            box-shadow: 0 0 8px rgba(255,0,168,0.9);
+        }
+
+        .nc-project-body {
+            padding: 1rem 1rem 1.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nc-project-title {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.98rem;
+            margin: 0;
+        }
+
+        .nc-project-subtitle {
+            font-size: 0.8rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.1rem;
+        }
+
+        .nc-project-tag {
+            font-size: 0.72rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.18);
+            color: var(--nc-text-muted);
+        }
+
+        .nc-project-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            margin-top: 0.4rem;
+        }
+
+        .nc-project-meta {
+            color: var(--nc-text-muted);
+        }
+
+        .nc-project-meta strong {
+            color: var(--nc-green);
+        }
+
+        .nc-project-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--nc-pink);
+        }
+
+        /* Prawa kolumna – wyróżniona realizacja / opis */
+
+        .nc-projects-side {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nc-projects-highlight {
+            background: radial-gradient(circle at top, rgba(255,0,168,0.23), rgba(5,5,12,0.98));
+            border-radius: 18px;
+            border: 1px solid rgba(255,0,168,0.5);
+            padding: 1.2rem 1.2rem 1.3rem;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            font-size: 0.9rem;
+        }
+
+        .nc-projects-highlight h3 {
+            font-family: "Orbitron", system-ui;
+            font-size: 0.98rem;
+            margin: 0 0 0.5rem;
+        }
+
+        .nc-projects-highlight ul {
+            margin: 0.2rem 0 0.7rem;
+            padding-left: 1.1rem;
+            font-size: 0.86rem;
+        }
+
+        .nc-projects-highlight li {
+            margin-bottom: 0.2rem;
+        }
+
+        .nc-projects-note {
+            background: rgba(5,5,12,0.96);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 1rem 1.1rem 1.1rem;
+            font-size: 0.86rem;
+            color: var(--nc-text-muted);
+        }
+
+        .nc-projects-note strong {
+            color: var(--nc-green);
+        }
+
+        /* Modal / lightbox */
+
+        .nc-project-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(255,0,168,0.15), rgba(0,0,0,0.96));
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 1.5rem;
+        }
+
+        .nc-project-modal-backdrop.is-open {
+            display: flex;
+        }
+
+        .nc-project-modal {
+            position: relative;
+            max-width: 1040px;
+            width: 100%;
+            background: rgba(5,5,15,0.98);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 0 60px rgba(0,0,0,0.9);
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 1.6rem;
+            padding: 1.4rem 1.4rem 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .nc-project-modal {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .nc-project-modal-img {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .nc-project-modal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nc-project-modal-body {
+            font-size: 0.9rem;
+            color: var(--nc-text);
+        }
+
+        .nc-project-modal-title {
+            font-family: "Orbitron", system-ui;
+            font-size: 1.1rem;
+            margin: 0 0 0.4rem;
+        }
+
+        .nc-project-modal-subtitle {
+            font-size: 0.82rem;
+            color: var(--nc-text-muted);
+            margin-bottom: 0.7rem;
+        }
+
+        .nc-project-modal-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.8rem;
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .nc-project-modal-meta span::before {
+            content: "◎";
+            font-size: 0.58rem;
+            margin-right: 0.3rem;
+            color: var(--nc-pink);
+        }
+
+        .nc-project-modal-desc {
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .nc-project-modal-list {
+            margin: 0.2rem 0 0.8rem;
+            padding-left: 1.1rem;
+            font-size: 0.86rem;
+        }
+
+        .nc-project-modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .nc-project-modal-tag {
+            font-size: 0.72rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.24);
+            color: var(--nc-text-muted);
+        }
+
+        .nc-project-modal-close {
+            position: absolute;
+            top: 0.65rem;
+            right: 0.7rem;
+            border: none;
+            background: transparent;
+            color: var(--nc-text-muted);
+            font-size: 1.1rem;
+            cursor: pointer;
+            padding: 0.2rem;
+        }
+
+        .nc-project-modal-close:hover {
+            color: var(--nc-pink);
+        }
+
+        .nc-project-modal-cta {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 0.4rem;
+        }
+
+        .nc-project-modal-cta .nc-btn {
+            font-size: 0.8rem;
+            padding-inline: 1rem;
+        }
+
+        .nc-project-modal-cta-note {
+            font-size: 0.78rem;
+            color: var(--nc-text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .nc-project-modal {
+                padding: 1rem;
+            }
+        }
+
+        .nc-projects-empty {
+            margin-top: 1.8rem;
+            font-size: 0.86rem;
+            color: var(--nc-text-muted);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="nc-page">
+    <div class="nc-noise"></div>
+
+    <!-- NAVBAR -->
+    <div id="nc-navbar"></div>
+
+    <main>
+        <section class="nc-projects-page nc-section">
+            <div class="nc-container">
+                <header class="nc-projects-header nc-section-header reveal-on-scroll">
+                    <p class="nc-section-kicker">REALIZACJE</p>
+                    <h2>Projekty, które już&nbsp;„odpaliliśmy”</h2>
+                    <p class="nc-projects-lead">
+                        Od daily driverów po auta weekendowe i projekty torowe. PPF na front, pełne oklejenie folią,
+                        korekta lakieru, wnętrza, przyciemnianie szyb – zobacz, jak wygląda NukeCare w praktyce.
+                    </p>
+
+                    <div class="nc-projects-meta-strip">
+                        <div class="nc-projects-meta-item">
+                            <span class="nc-projects-meta-dot"></span> 100+ zrealizowanych projektów
+                        </div>
+                        <div class="nc-projects-meta-item">
+                            <span class="nc-projects-meta-dot"></span> Detailing, PPF, wrap, wnętrza
+                        </div>
+                        <div class="nc-projects-meta-item">
+                            <span class="nc-projects-meta-dot"></span> Pożarzyce 14 – Jordanów Śląski
+                        </div>
+                    </div>
+                </header>
+
+                <div class="nc-projects-filters-row reveal-on-scroll">
+                    <div class="nc-projects-filters" id="nc-project-filters">
+                        <button class="nc-project-filter-btn is-active" data-filter="all">Wszystko</button>
+                        <button class="nc-project-filter-btn" data-filter="detailing">Detailing</button>
+                        <button class="nc-project-filter-btn" data-filter="ppf">Folie PPF</button>
+                        <button class="nc-project-filter-btn" data-filter="wrap">Oklejanie / wrap</button>
+                        <button class="nc-project-filter-btn" data-filter="szyby">Przyciemnianie szyb</button>
+                        <button class="nc-project-filter-btn" data-filter="wnetrze">Wnętrze</button>
+                        <button class="nc-project-filter-btn" data-filter="tuning">Tuning optyczny</button>
+                    </div>
+
+                    <div class="nc-projects-view-toggle">
+                        <span>Widok kompaktowy</span>
+                        <div class="nc-toggle-pill" id="nc-project-view-toggle" title="Przełącz zagęszczenie siatki">
+                            <div class="nc-toggle-pill-thumb"></div>
+                        </div>
+                        <span>Siatka gęstsza</span>
+                    </div>
+                </div>
+
+                <div class="nc-projects-layout">
+                    <!-- LEWA – GRID REALIZACJI -->
+                    <div class="nc-projects-grid reveal-on-scroll" id="nc-project-grid">
+                        <!-- PRZYKŁADOWE REALIZACJE
+                             Tymczasowo wszystkie używają assets/img/realizacja.png
+                             Później podmieniasz same pliki, zachowując strukturę kart
+                        -->
+
+                        <!-- Projekt 1 -->
+                        <article
+                            class="nc-project-card"
+                            data-category="detailing ceramika"
+                            data-title="BMW M4 – Full Nuke Detailing + ceramika"
+                            data-subtitle="Korekta lakieru + powłoka ceramiczna 3-letnia"
+                            data-time="3 dni"
+                            data-services="Korekta lakieru, powłoka ceramiczna, zabezpieczenie felg i szyb"
+                            data-desc="BMW M4 w czerni metalik – pełne odświeżenie lakieru, usunięcie swirlów, aplikacja powłoki 3-letniej oraz zabezpieczenie felg i szyb. Samochód przygotowany pod intensywną eksploatację."
+                            data-tags="#detailing #ceramika #fullnuke"
+                        >
+                            <div class="nc-project-thumb">
+                                <img src="assets/img/realizacja.png" alt="BMW M4 – Full Nuke Detailing + ceramika">
+                                <div class="nc-project-label">
+                                    <span class="nc-project-label-dot"></span> Detailing &amp; ceramika
+                                </div>
+                            </div>
+                            <div class="nc-project-body">
+                                <h3 class="nc-project-title">BMW M4 – Full Nuke Detailing</h3>
+                                <p class="nc-project-subtitle">Korekta lakieru + powłoka ceramiczna 3-letnia</p>
+                                <div class="nc-project-tags">
+                                    <span class="nc-project-tag">korekta lakieru</span>
+                                    <span class="nc-project-tag">powłoka ceramiczna</span>
+                                    <span class="nc-project-tag">full nuke</span>
+                                </div>
+                                <div class="nc-project-footer">
+                                    <div class="nc-project-meta">
+                                        <strong>3 dni</strong> · pakiet Full Nuke
+                                    </div>
+                                    <div class="nc-project-open">
+                                        Podgląd realizacji →
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Projekt 2 -->
+                        <article
+                            class="nc-project-card"
+                            data-category="ppf detailing"
+                            data-title="Audi RS6 – PPF front + korekta"
+                            data-subtitle="Front full PPF + one-step correction"
+                            data-time="2 dni"
+                            data-services="PPF na froncie, korekta lakieru one-step, zabezpieczenie plastików"
+                            data-desc="Audi RS6 zabezpieczone folią PPF na froncie (zderzak, maska, błotniki, lampy), połączone z korektą lakieru one-step oraz zabezpieczeniem plastików zewnętrznych."
+                            data-tags="#ppf #frontprotection #rs6"
+                        >
+                            <div class="nc-project-thumb">
+                                <img src="assets/img/realizacja.png" alt="Audi RS6 – PPF front + korekta">
+                                <div class="nc-project-label">
+                                    <span class="nc-project-label-dot"></span> PPF front
+                                </div>
+                            </div>
+                            <div class="nc-project-body">
+                                <h3 class="nc-project-title">Audi RS6 – PPF front + korekta</h3>
+                                <p class="nc-project-subtitle">Zabezpieczenie na codzienną eksploatację</p>
+                                <div class="nc-project-tags">
+                                    <span class="nc-project-tag">ppf front</span>
+                                    <span class="nc-project-tag">one-step</span>
+                                    <span class="nc-project-tag">daily</span>
+                                </div>
+                                <div class="nc-project-footer">
+                                    <div class="nc-project-meta">
+                                        <strong>2 dni</strong> · PPF + detailing
+                                    </div>
+                                    <div class="nc-project-open">
+                                        Podgląd realizacji →
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Projekt 3 -->
+                        <article
+                            class="nc-project-card"
+                            data-category="wrap tuning"
+                            data-title="Mercedes C-Class – satynowy wrap"
+                            data-subtitle="Pełna zmiana koloru na satynę"
+                            data-time="4 dni"
+                            data-services="Demontaż elementów, pełne oklejenie, detale czarne piano"
+                            data-desc="Mercedes klasy C w serii zmienił się w agresywny projekt w satynowym wykończeniu, z czarnymi dodatkami i dopracowanymi krawędziami folii. Auto wygląda jak inny model."
+                            data-tags="#wrap #satyna #mercedes"
+                        >
+                            <div class="nc-project-thumb">
+                                <img src="assets/img/realizacja.png" alt="Mercedes C-Class – satynowy wrap">
+                                <div class="nc-project-label">
+                                    <span class="nc-project-label-dot"></span> Oklejanie / wrap
+                                </div>
+                            </div>
+                            <div class="nc-project-body">
+                                <h3 class="nc-project-title">Mercedes C – satynowy wrap</h3>
+                                <p class="nc-project-subtitle">Pełna zmiana koloru + detale</p>
+                                <div class="nc-project-tags">
+                                    <span class="nc-project-tag">wrap full body</span>
+                                    <span class="nc-project-tag">satyna</span>
+                                    <span class="nc-project-tag">black details</span>
+                                </div>
+                                <div class="nc-project-footer">
+                                    <div class="nc-project-meta">
+                                        <strong>4 dni</strong> · full wrap
+                                    </div>
+                                    <div class="nc-project-open">
+                                        Podgląd realizacji →
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Projekt 4 -->
+                        <article
+                            class="nc-project-card"
+                            data-category="szyby detailing"
+                            data-title="VW Golf R – przyciemnianie szyb + pakiet mycia"
+                            data-subtitle="Przyciemnienie tyłu + szyb bocznych"
+                            data-time="1 dzień"
+                            data-services="Przyciemnianie szyb, detail mycia, odświeżenie wnętrza"
+                            data-desc="VW Golf R otrzymał nowe przyciemnienie tylnych szyb, dopasowane do stylu auta, plus szybki pakiet detailingu zewnętrznego i odświeżenia wnętrza."
+                            data-tags="#przyciemnianieszyb #golfR #daily"
+                        >
+                            <div class="nc-project-thumb">
+                                <img src="assets/img/realizacja.png" alt="VW Golf R – przyciemnianie szyb">
+                                <div class="nc-project-label">
+                                    <span class="nc-project-label-dot"></span> Przyciemnianie szyb
+                                </div>
+                            </div>
+                            <div class="nc-project-body">
+                                <h3 class="nc-project-title">VW Golf R – przyciemnianie szyb</h3>
+                                <p class="nc-project-subtitle">Nowy look + praktyczne zaciemnienie</p>
+                                <div class="nc-project-tags">
+                                    <span class="nc-project-tag">szyby</span>
+                                    <span class="nc-project-tag">daily driver</span>
+                                </div>
+                                <div class="nc-project-footer">
+                                    <div class="nc-project-meta">
+                                        <strong>1 dzień</strong> · szyby + detail
+                                    </div>
+                                    <div class="nc-project-open">
+                                        Podgląd realizacji →
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Projekt 5 -->
+                        <article
+                            class="nc-project-card"
+                            data-category="wnetrze detailing"
+                            data-title="BMW 5 – renowacja wnętrza + skóra"
+                            data-subtitle="Czyszczenie, impregnacja, renowacja skóry"
+                            data-time="2 dni"
+                            data-services="Detailing wnętrza, renowacja skóry foteli i kierownicy"
+                            data-desc="BMW serii 5 z przebiegiem flotowym, wnętrze mocno zmęczone codzienną eksploatacją. Pełny detailing środka, czyszczenie i zabezpieczenie oraz renowacja skóry na fotelach i kierownicy."
+                            data-tags="#wnetrze #skóra #renowacja"
+                        >
+                            <div class="nc-project-thumb">
+                                <img src="assets/img/realizacja.png" alt="BMW 5 – renowacja wnętrza">
+                                <div class="nc-project-label">
+                                    <span class="nc-project-label-dot"></span> Wnętrze
+                                </div>
+                            </div>
+                            <div class="nc-project-body">
+                                <h3 class="nc-project-title">BMW 5 – renowacja wnętrza</h3>
+                                <p class="nc-project-subtitle">Detailing wnętrza + skóra</p>
+                                <div class="nc-project-tags">
+                                    <span class="nc-project-tag">renowacja skóry</span>
+                                    <span class="nc-project-tag">detail wnętrza</span>
+                                </div>
+                                <div class="nc-project-footer">
+                                    <div class="nc-project-meta">
+                                        <strong>2 dni</strong> · wnętrze
+                                    </div>
+                                    <div class="nc-project-open">
+                                        Podgląd realizacji →
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Projekt 6 -->
+                        <article
+                            class="nc-project-card"
+                            data-category="tuning wrap"
+                            data-title="Ford Focus ST – pakiet optyczny"
+                            data-subtitle="Dokładki, akcenty folią, detale"
+                            data-time="2 dni"
+                            data-services="Oklejenie detali, dokładki, emblematy, lekkie przyciemnienie lamp"
+                            data-desc="Focus ST dostał kilka rozsądnych modów wizualnych: dokładki, akcenty folią na lusterkach i dachu, przyciemnienie lamp oraz dopracowane detale, które podkręcają fabryczną agresję auta."
+                            data-tags="#tuning #focusST #styling"
+                        >
+                            <div class="nc-project-thumb">
+                                <img src="assets/img/realizacja.png" alt="Ford Focus ST – pakiet optyczny">
+                                <div class="nc-project-label">
+                                    <span class="nc-project-label-dot"></span> Tuning optyczny
+                                </div>
+                            </div>
+                            <div class="nc-project-body">
+                                <h3 class="nc-project-title">Ford Focus ST – pakiet optyczny</h3>
+                                <p class="nc-project-subtitle">Akcenty folią + detale</p>
+                                <div class="nc-project-tags">
+                                    <span class="nc-project-tag">tuning optyczny</span>
+                                    <span class="nc-project-tag">wrap detale</span>
+                                </div>
+                                <div class="nc-project-footer">
+                                    <div class="nc-project-meta">
+                                        <strong>2 dni</strong> · styling
+                                    </div>
+                                    <div class="nc-project-open">
+                                        Podgląd realizacji →
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="nc-projects-empty" id="nc-projects-empty">
+                        Brak realizacji dla wybranego filtra (na razie). Zmień kategorię, żeby zobaczyć inne projekty.
+                    </p>
+
+                    <!-- PRAWA – OPIS + INFO -->
+                    <aside class="nc-projects-side reveal-on-scroll">
+                        <div class="nc-projects-highlight">
+                            <h3>Jak czytać nasze realizacje?</h3>
+                            <p>
+                                Każda karta to <strong>konkretny projekt</strong> wykonany w NukeCare.
+                                Klikając ją, zobaczysz:
+                            </p>
+                            <ul>
+                                <li>krótki opis auta i problemu, z którym przyjechało,</li>
+                                <li>pakiet usług, które wykonaliśmy,</li>
+                                <li>czas realizacji,</li>
+                                <li>tagi, dzięki którym łatwiej znaleźć podobne projekty.</li>
+                            </ul>
+                            <p>
+                                Zdjęcia, które teraz widzisz, są <strong>tymczasowym placeholderem</strong>.
+                                Gdy tylko wgrasz realne foty, strona automatycznie nabierze jeszcze więcej życia.
+                            </p>
+                        </div>
+
+                        <div class="nc-projects-note">
+                            <p>
+                                <strong>Jak dodawać kolejne projekty?</strong><br>
+                                Skopiuj jeden blok <code>&lt;article class="nc-project-card" ...&gt; ...</code> w kodzie,
+                                zmień:
+                            </p>
+                            <ul class="nc-guide-info-list">
+                                <li>teksty w środku (tytuł, opis, tagi),</li>
+                                <li>atrybut <code>data-category</code> – słowa kluczowe filtra (np. <code>ppf wrap</code>),</li>
+                                <li>atrybuty <code>data-*</code> (title, subtitle, services, time, desc, tags).</li>
+                            </ul>
+                            <p style="margin-top:0.6rem;">
+                                Cała logika filtrów i modala ogarnia się sama – Ty tylko uzupełniasz dane w HTML.
+                            </p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="nc-footer"></div>
+</div>
+
+<!-- Skrypty globalne -->
+<script src="assets/js/nav-footer.js"></script>
+<script src="assets/js/main.js"></script>
+
+<!-- Skrypt do filtrów i modala Realizacje -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const filterButtons = document.querySelectorAll(".nc-project-filter-btn");
+        const cards = document.querySelectorAll(".nc-project-card");
+        const emptyInfo = document.getElementById("nc-projects-empty");
+        const grid = document.getElementById("nc-project-grid");
+        const viewToggle = document.getElementById("nc-project-view-toggle");
+
+        // Modal
+        const modalBackdrop = document.createElement("div");
+        modalBackdrop.className = "nc-project-modal-backdrop";
+        modalBackdrop.innerHTML = `
+            <div class="nc-project-modal">
+                <button class="nc-project-modal-close" aria-label="Zamknij modal">&times;</button>
+                <div class="nc-project-modal-img">
+                    <img src="assets/img/realizacja.png" alt="" id="nc-project-modal-img">
+                </div>
+                <div class="nc-project-modal-body">
+                    <h3 class="nc-project-modal-title" id="nc-project-modal-title"></h3>
+                    <p class="nc-project-modal-subtitle" id="nc-project-modal-subtitle"></p>
+                    <div class="nc-project-modal-meta" id="nc-project-modal-meta"></div>
+                    <p class="nc-project-modal-desc" id="nc-project-modal-desc"></p>
+                    <ul class="nc-project-modal-list" id="nc-project-modal-services"></ul>
+                    <div class="nc-project-modal-tags" id="nc-project-modal-tags"></div>
+                    <div class="nc-project-modal-cta">
+                        <a href="kontakt.html" class="nc-btn nc-btn--primary">Umów podobną realizację</a>
+                        <a href="https://www.instagram.com/nukecare" target="_blank" class="nc-btn nc-btn--ghost">
+                            Zobacz więcej na Instagramie
+                        </a>
+                        <div class="nc-project-modal-cta-note">
+                            NukeCare · Pożarzyce 14 · Jordanów Śląski
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modalBackdrop);
+
+        const modalImg = document.getElementById("nc-project-modal-img");
+        const modalTitle = document.getElementById("nc-project-modal-title");
+        const modalSubtitle = document.getElementById("nc-project-modal-subtitle");
+        const modalMeta = document.getElementById("nc-project-modal-meta");
+        const modalDesc = document.getElementById("nc-project-modal-desc");
+        const modalServices = document.getElementById("nc-project-modal-services");
+        const modalTags = document.getElementById("nc-project-modal-tags");
+        const modalCloseBtn = modalBackdrop.querySelector(".nc-project-modal-close");
+
+        function openModal(card) {
+            const title = card.getAttribute("data-title") || "";
+            const subtitle = card.getAttribute("data-subtitle") || "";
+            const time = card.getAttribute("data-time") || "";
+            const services = card.getAttribute("data-services") || "";
+            const desc = card.getAttribute("data-desc") || "";
+            const tags = card.getAttribute("data-tags") || "";
+            const imgEl = card.querySelector("img");
+            const imgSrc = imgEl ? imgEl.getAttribute("src") : "assets/img/realizacja.png";
+
+            modalImg.src = imgSrc;
+            modalTitle.textContent = title;
+            modalSubtitle.textContent = subtitle;
+            modalDesc.textContent = desc;
+
+            modalMeta.innerHTML = "";
+            if (time) {
+                const span = document.createElement("span");
+                span.textContent = "czas realizacji: " + time;
+                modalMeta.appendChild(span);
+            }
+
+            modalServices.innerHTML = "";
+            if (services) {
+                services.split(",").map(s => s.trim()).forEach(item => {
+                    if (!item) return;
+                    const li = document.createElement("li");
+                    li.textContent = item;
+                    modalServices.appendChild(li);
+                });
+            }
+
+            modalTags.innerHTML = "";
+            if (tags) {
+                tags.split("#").map(t => t.trim()).forEach(t => {
+                    if (!t) return;
+                    const tagSpan = document.createElement("span");
+                    tagSpan.className = "nc-project-modal-tag";
+                    tagSpan.textContent = "#" + t.replace(/^#/, "");
+                    modalTags.appendChild(tagSpan);
+                });
+            }
+
+            modalBackdrop.classList.add("is-open");
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.remove("is-open");
+        }
+
+        modalBackdrop.addEventListener("click", (e) => {
+            if (e.target === modalBackdrop) {
+                closeModal();
+            }
+        });
+
+        if (modalCloseBtn) {
+            modalCloseBtn.addEventListener("click", closeModal);
+        }
+
+        // Klikanie kart
+        cards.forEach(card => {
+            card.addEventListener("click", () => openModal(card));
+        });
+
+        // Filtry
+        function applyFilter(filter) {
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cat = (card.getAttribute("data-category") || "").toLowerCase();
+                if (filter === "all" || cat.includes(filter.toLowerCase())) {
+                    card.style.display = "";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (emptyInfo) {
+                emptyInfo.style.display = visibleCount === 0 ? "block" : "none";
+            }
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const filter = btn.getAttribute("data-filter");
+                filterButtons.forEach(b => b.classList.remove("is-active"));
+                btn.classList.add("is-active");
+                applyFilter(filter);
+            });
+        });
+
+        applyFilter("all");
+
+        // Przełączanie widoku siatki (gęstość)
+        if (viewToggle && grid) {
+            viewToggle.addEventListener("click", () => {
+                viewToggle.classList.toggle("is-alt");
+                grid.classList.toggle("is-wide");
+            });
+        }
+    });
+</script>
+</body>
+</html>
